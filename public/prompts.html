@@ -18,8 +18,9 @@
 - wrangler는 4.45.0 이상을 쓰고, D1 바인딩 이름은 DB로 해 줘. database_id는 적지 말고 첫 배포 때 저절로 만들어지게 해 줘.
 - 일정을 담을 표가 없을 때만 새로 만들고, 다시 배포해도 예전 기록은 그대로 남겨 줘.
 - 가족 암호를 아는 사람만 들어올 수 있게 해 줘. 일정을 보고, 추가하고, 고치고, 지우는 모든 요청마다 서버에서 로그인했는지 확인해 줘.
-- 가족 암호는 FAMILY_PASSWORD, 로그인 확인에 쓸 비밀값은 SESSION_SECRET이라는 Secret에서 읽어 줘. 실제 값은 코드나 README에 절대 적지 마.
-- 두 값 가운데 하나라도 없으면 일정을 보여 주지 말고 “설정이 필요합니다.”라고 안내해 줘.
+- 앱을 처음 열면 “우리 가족 암호를 정해 주세요.”라는 화면이 나오게 해 줘. 암호는 여덟 글자 이상으로 한 번만 정하고, 그다음부터는 로그인 화면이 나오게 해 줘.
+- 암호는 데이터베이스에 그대로 적지 말고 알아볼 수 없게 바꾸어 저장해 줘. Cloudflare에서 따로 넣을 값은 없게 하고, 무료 요금제에서도 움직이게 가볍게 만들어 줘.
+- 들어온 가족은 암호를 바꿀 수 있게 하고, 바꾸면 다른 기기는 모두 다시 로그인하게 해 줘.
 - 암호를 다섯 번 잇달아 틀리면 10분 동안 로그인을 막고, 로그아웃 버튼도 만들어 줘.</p></div><div class="card"><div class="row"><strong class="sp">모두 확인한 약속 표시하기</strong><button class="mini cp">복사하기</button></div><p style="white-space:pre-line;margin:8px 0 0;color:var(--ink)">일정마다 ‘확인했어요’ 버튼을 만들어 줘. 가족 모두가 누르면 별 표시를 붙이고, 아직 누르지 않은 사람의 이름표는 흐리게 보여 줘. 기존 일정은 지워지지 않게 해 줘.</p></div><div class="card"><div class="row"><strong class="sp">바뀐 약속 알아차리기</strong><button class="mini cp">복사하기</button></div><p style="white-space:pre-line;margin:8px 0 0;color:var(--ink)">일정이 바뀌면 “시간이 바뀌었어요.”라는 표시를 붙이고, 확인했다는 표시를 처음으로 되돌려 줘.</p></div><h2>04장 운동 챌린지</h2><div class="card"><div class="row"><strong class="sp">처음 부탁하기</strong><button class="mini cp">복사하기</button></div><p style="white-space:pre-line;margin:8px 0 0;color:var(--ink)">- 초등학생과 가족이 함께 쓸 운동 챌린지 앱을 만들어 줘.
 - 사용하는 사람을 추가하고 고를 수 있게 하고, 기록은 사람마다 따로 저장해 줘.
 - 운동 이름과 목표를 직접 정할 수 있게 해 줘. 목표는 횟수와 시간 가운데 고르게 해 줘.

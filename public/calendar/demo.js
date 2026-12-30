@@ -12,4 +12,4 @@ window.demoApi=async(path,method='GET',b)=>{const d=S.d,m=/^events\/(\d+)(\/chec
  else if(m&&method==='DELETE')d.events.splice(d.events.indexOf(e),1);
  else if(m){if(e.date!==b.date||e.time!==b.time){e.changed=1;e.checks=[]}Object.assign(e,b)}
  S.save();return JSON.parse(JSON.stringify(r))};
-document.addEventListener('DOMContentLoaded',()=>{document.getElementById('out').hidden=true;document.querySelector('.top').after(el('div',{className:'note',textContent:'가짜 일정이 담긴 체험판이에요. 적은 내용은 이 기기에만 남아요.'}))})})();
+document.addEventListener('DOMContentLoaded',()=>{document.getElementById('out').hidden=document.getElementById('chg').hidden=true;document.querySelector('.top').after(el('div',{className:'note',textContent:'가짜 일정이 담긴 체험판이에요. 적은 내용은 이 기기에만 남아요.'}))})})();

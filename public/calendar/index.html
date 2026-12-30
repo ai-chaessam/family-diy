@@ -11,16 +11,16 @@
 .cal{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}.cal span{text-align:center;font-size:14px;color:var(--soft)}.cal button{flex-direction:column;justify-content:flex-start;gap:2px;padding:4px 1px;min-height:64px;background:var(--card);border-radius:12px;font-size:15px;min-width:0;overflow:hidden}.cal .to{outline:3px solid var(--main)}.cal .se{background:#ffe9d6}.cal i{font-style:normal;font-size:12px;line-height:1.35;font-weight:700;background:var(--c);color:#fff;border-radius:6px;padding:0 4px;max-width:96%;overflow:hidden;white-space:nowrap}
 #gate{text-align:center;padding-top:9vh}#gate img{width:250px}#gate form{text-align:left}
 </style></head><body><main>
-<section id="gate" hidden><img src="../img/family.png" alt=""><h1 id="gt">가족 공유 캘린더</h1><p id="gp">가족만 아는 암호로 들어와 주세요.</p><form id="gf"><label for="pw">가족 암호</label><input id="pw" type="password" autocomplete="current-password"><div class="msg" id="gm" role="status"></div><button class="go" style="margin-top:4px">들어가기</button></form></section>
+<section id="gate" hidden><img src="../img/family.png" alt=""><h1 id="gt">가족 공유 캘린더</h1><p id="gp">가족만 아는 암호로 들어와 주세요.</p><form id="gf"><label for="pw">가족 암호</label><input id="pw" type="password" autocomplete="current-password"><div id="g2" hidden><label for="pw2">한 번 더 적기</label><input id="pw2" type="password" autocomplete="new-password"></div><div class="msg" id="gm" role="status"></div><button class="go" id="gb" style="margin-top:4px">들어가기</button></form></section>
 <section id="app" hidden>
-  <div class="top"><h1>가족 공유 캘린더</h1><button class="mini" id="out">나가기</button></div>
+  <div class="top"><h1>가족 공유 캘린더</h1><span><button class="mini" id="chg">암호 바꾸기</button> <button class="mini" id="out">나가기</button></span></div>
   <div class="tags" id="me"></div>
   <h2 id="td"></h2><div id="today"></div>
   <button class="go" id="add">약속 적기</button>
   <div class="nav"><button class="mini" id="prev">이전 달 보기</button><h2 id="mon"></h2><button class="mini" id="next">다음 달 보기</button></div>
   <div class="cal" id="cal"></div><h2 id="sd"></h2><div id="day"></div>
 </section><a class="home" href="../">다른 앱 보기</a></main>
-<dialog id="dlg"><form id="f"><h2 id="dt"></h2><label for="ft">약속 이름</label><input id="ft" maxlength="40" placeholder="예) 달나라 소풍"><div class="two" style="margin-top:0"><div><label for="fd">날짜</label><input id="fd" type="date"></div><div><label for="fh">시간</label><input id="fh" type="time"></div></div><label for="fw">누구의 약속인가요?</label><select id="fw"></select><label for="fn" id="nl">함께 알면 좋은 이야기</label><input id="fn" maxlength="60"><div class="msg" id="fm" role="status"></div><div class="two"><button type="button" id="no">그만두기</button><button style="background:var(--main);color:#fff">저장하기</button></div><button type="button" id="del" style="width:100%;margin-top:10px">약속 지우기</button></form></dialog>
+<dialog id="pd"><form id="pf"><h2>암호 바꾸기</h2><label for="p1">지금 쓰는 암호</label><input id="p1" type="password" autocomplete="current-password"><label for="p2">새 암호 (여덟 글자 이상)</label><input id="p2" type="password" autocomplete="new-password"><label for="p3">새 암호 한 번 더 적기</label><input id="p3" type="password" autocomplete="new-password"><div class="msg" id="pm" role="status"></div><div class="two"><button type="button" id="pno">그만두기</button><button class="go" style="margin:0">바꾸기</button></div></form></dialog><dialog id="dlg"><form id="f"><h2 id="dt"></h2><label for="ft">약속 이름</label><input id="ft" maxlength="40" placeholder="예) 달나라 소풍"><div class="two" style="margin-top:0"><div><label for="fd">날짜</label><input id="fd" type="date"></div><div><label for="fh">시간</label><input id="fh" type="time"></div></div><label for="fw">누구의 약속인가요?</label><select id="fw"></select><label for="fn" id="nl">함께 알면 좋은 이야기</label><input id="fn" maxlength="60"><div class="msg" id="fm" role="status"></div><div class="two"><button type="button" id="no">그만두기</button><button style="background:var(--main);color:#fff">저장하기</button></div><button type="button" id="del" style="width:100%;margin-top:10px">약속 지우기</button></form></dialog>
 <script src="../app.js"></script><script src="demo.js"></script>
 <script>
 /* 날짜는 늘 한국 시간으로 정하고, 글자 그대로 저장해요. 다른 시간대로 바뀔 일이 없어요 */
@@ -32,7 +32,8 @@ const mem=id=>D.members.find(m=>m.id===id)||{id:0,name:'모두',color:'#5b4a3f'}
 const nice=k=>{const[y,m,d]=k.split('-').map(Number);return`${m}월 ${d}일 ${'일월화수목금토'[new Date(y,m-1,d).getDay()]}요일`};
 const clock=t=>{if(!t)return'하루 종일';const[h,m]=t.split(':').map(Number);return`${h<12?'오전':'오후'} ${h%12||12}시${m?' '+m+'분':''}`};
 async function load(){try{D=await call(`calendar?month=${month}&today=${kst()}`);$('gate').hidden=true;$('app').hidden=false;draw()}catch(e){gate(e)}}
-function gate(e){$('app').hidden=true;$('gate').hidden=false;const s=e.status===503;$('gf').hidden=s;$('gp').textContent=s?'설정이 필요합니다.':e.status===401?'가족만 아는 암호로 들어와 주세요.':e.message}
+let isNew=false;
+function gate(e){$('app').hidden=true;$('gate').hidden=false;isNew=e.status===428;$('gt').textContent=isNew?'우리 가족 암호를 정해 주세요.':'가족 공유 캘린더';$('gp').textContent=isNew?'여덟 글자 이상으로 정해요. 이 암호를 아는 사람만 들어올 수 있어요.':e.status===401?'가족만 아는 암호로 들어와 주세요.':e.message;$('g2').hidden=!isNew;$('gb').textContent=isNew?'암호 정하기':'들어가기';$('pw').autocomplete=isNew?'new-password':'current-password'}
 async function run(f){try{await f();await load()}catch(e){if(e.status===401)gate(e);else alert(e.message)}}
 function card(e,big){const w=mem(e.member),all=D.members.length&&D.members.every(m=>e.checks.includes(m.id)),did=e.checks.includes(me);
   return el('div',{className:'ev'+(big?' hero':''),style:`--c:${w.color}`},el('div',{className:'tags',style:'margin:0 0 4px'},el('span',{className:'t',textContent:clock(e.time)}),el('span',{className:'tag',textContent:w.name}),e.changed?el('span',{className:'new',textContent:'시간이 바뀌었어요'}):null),el('strong',{textContent:e.title}),e.note?el('p',{className:'n',textContent:e.note}):null,
@@ -48,7 +49,9 @@ function open_(e){cur=e;$('dt').textContent=e?'약속 고치기':'약속 적기'
 $('add').onclick=()=>open_(null);$('no').onclick=()=>$('dlg').close();$('del').onclick=()=>{if(confirm('이 약속을 가족 모두의 달력에서 지울까요?')){$('dlg').close();run(()=>call('events/'+cur.id,'DELETE',{}))}};
 $('f').onsubmit=async e=>{e.preventDefault();const b={title:$('ft').value.trim(),date:$('fd').value,time:$('fh').value,member:+$('fw').value,note:$('fn').value};if(!b.title||!b.date){$('fm').textContent='약속 이름과 날짜를 적어 주세요.';return}try{await call(cur?'events/'+cur.id:'events',cur?'PUT':'POST',b);$('dlg').close();sel=b.date;month=sel.slice(0,7);await load()}catch(x){$('fm').textContent=x.message}};
 const move=n=>{const[y,m]=month.split('-').map(Number),d=new Date(Date.UTC(y,m-1+n,1));month=d.toISOString().slice(0,7);load()};$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
-$('gf').onsubmit=async e=>{e.preventDefault();try{await call('login','POST',{password:$('pw').value});$('pw').value='';$('gm').textContent='';load()}catch(x){$('gm').textContent=x.message}};
+$('gf').onsubmit=async e=>{e.preventDefault();if(isNew&&$('pw').value!==$('pw2').value){$('gm').textContent='두 칸의 암호가 서로 달라요. 다시 적어 주세요.';return}try{await call(isNew?'first':'login','POST',{password:$('pw').value});$('pw').value=$('pw2').value='';$('gm').textContent='';load()}catch(x){if(x.status===409)await load();$('gm').textContent=x.message}};
+$('chg').onclick=()=>{$('pf').reset();$('pm').textContent='';$('pd').showModal()};$('pno').onclick=()=>$('pd').close();
+$('pf').onsubmit=async e=>{e.preventDefault();if($('p2').value!==$('p3').value){$('pm').textContent='새 암호 두 칸이 서로 달라요. 다시 적어 주세요.';return}try{await call('password','POST',{password:$('p1').value,next:$('p2').value});$('pd').close();alert('암호를 바꾸었어요. 다른 휴대폰에서는 새 암호로 다시 들어와 주세요.')}catch(x){$('pm').textContent=x.message}};
 $('out').onclick=async()=>{try{await call('logout','POST',{})}catch(e){}D={members:[],events:[]};load()};
 /* 다른 휴대폰에서 바꾼 일정도 보이도록, 화면을 볼 때와 15초마다 새로 불러와요 */
 const quiet=()=>{if(!document.hidden&&!$('app').hidden&&!$('dlg').open)load()};setInterval(quiet,15000);document.addEventListener('visibilitychange',quiet);
