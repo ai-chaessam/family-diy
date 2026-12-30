@@ -1,57 +1,60 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>양치질 타이머</title><meta property="og:title" content="양치질 타이머"><meta property="og:description" content="닦을 곳을 알려 주고 하루를 닫는 질문을 건네요"><meta property="og:image" content="https://family-diy.chaessam.com/img/og.png"><meta property="og:type" content="website"><link rel="stylesheet" href="../app.css">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>반짝 2분 · 양치질 타이머</title><meta name="description" content="닦을 곳이 반짝이고 세균이 사라지는 2분 양치 타이머"><meta name="theme-color" content="#7fd6f5">
+<link rel="icon" href="../img/icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><link rel="stylesheet" href="../ui/ui.css">
 <style>
-:root{--main:#0f7480;--bg:#eef8f8;--line:#c9e2e3;--pale:#d8ecec}
-main{text-align:center}.st{position:relative;max-width:420px;margin:6px auto}.st svg{width:100%;display:block}
-#where{font-size:34px;font-weight:800;line-height:1.25;margin:8px 0 0}#time{font-size:20px;font-weight:700;color:var(--soft)}
-.go{min-height:84px;font-size:28px;border-radius:24px}.on{animation:b 1s ease-in-out infinite}@keyframes b{50%{opacity:.45}}
-.q{font-size:26px;font-weight:800;line-height:1.4;margin:18px 0}#set{text-align:left}.germs{display:flex;justify-content:center;gap:6px;min-height:52px;align-items:flex-end}.germs img{height:50px;transition:.5s}.germs .gone{opacity:.12;transform:scale(.4)}.germs .now{transform:scale(1.12)}
-</style></head><body><main>
-<section id="play"><div class="germs" id="germs" aria-hidden="true"></div>
-<div class="st"><svg id="svg" viewBox="0 0 400 400" role="img" aria-label="지금 닦을 곳을 보여 주는 이 그림"></svg></div>
-<div id="where" role="status">2분 동안 닦아요</div><div id="time"></div>
-<button class="go" id="go">시작하기</button><div class="two"><button id="re">처음부터 하기</button><button id="opt">시간 바꾸기</button></div></section>
-<section id="done" hidden><h1 style="font-size:34px;margin-top:20px">반짝반짝! 다 닦았어요</h1><div class="st" style="max-width:260px"><svg viewBox="0 0 200 200" id="smile"></svg></div><p>이제 가족과 이야기해 볼까요?</p><div class="card q" id="q"></div><button class="go" id="nq" style="min-height:60px;font-size:20px">다른 질문 보기</button><div class="two"><button id="aq">질문 더하기</button><button id="home">처음으로 가기</button></div></section>
-<a class="home" href="../">다른 앱 보기</a></main>
-<dialog id="set"><h2>한 군데를 몇 초씩 닦을까요?</h2><p>치과에서 배운 방법이 있다면 그 방법을 먼저 따라 주세요.</p><div class="pick" id="secs"></div><label class="row" style="font-weight:700"><input type="checkbox" id="snd" style="width:24px;min-height:24px"> 닦을 곳이 바뀔 때 소리 내기</label><button class="go" id="ok" style="min-height:54px;font-size:19px">이대로 하기</button></dialog>
-<script src="../app.js"></script>
+:root{--main:#0277a8;--tint:#dff4fd;--bg:#e6f7fe}html,body{background:linear-gradient(180deg,#8fdcf7,#d8f4fd 55%,#eefbff) fixed}body.pm,html:has(body.pm){background:linear-gradient(180deg,#8ea2f0,#c5d3fb 50%,#eef2ff) fixed}
+.app{display:flex;flex-direction:column}.ib{background:rgba(255,255,255,.9)}
+.whos{display:flex;justify-content:center;gap:10px;margin:2px 0 4px}.whos .fp{font-size:13px;color:#1e4a5c}.whos .fp[aria-pressed=true] .face{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--c)}
+.stage{position:relative;width:min(100%,372px,calc(100dvh - 505px));min-width:270px;aspect-ratio:1;margin:8px auto 4px}.stage svg.r,.stage .m{position:absolute;inset:0;width:100%;height:100%}.stage .m{inset:9%;width:82%;height:82%}
+.stage.big{width:min(100%,calc(100dvh - 350px));margin:auto auto 10px}.big~.where{font-size:42px}.big~.left{font-size:23px}.big~.go{min-height:92px;font-size:26px;margin:22px 0 auto}.app:has(.big){padding-bottom:calc(env(safe-area-inset-bottom) + 24px)}
+.germ{position:absolute;width:19%;aspect-ratio:1;translate:-50% -50%;transition:transform .5s var(--ease),opacity .5s;animation:bob 2.2s ease-in-out infinite;z-index:3}.germ.gone{opacity:0;transform:scale(1.8) rotate(40deg)}.germ.now{animation:wig .35s ease-in-out infinite}@keyframes wig{50%{transform:rotate(12deg) scale(1.08)}}.germ:nth-of-type(2n){animation-delay:-.8s}
+.brush{position:absolute;width:44%;aspect-ratio:1;translate:-24% -22%;z-index:4;transition:left .25s linear,top .25s linear;filter:drop-shadow(0 8px 8px rgba(0,60,90,.3))}
+.zone{animation:glow 1s ease-in-out infinite}@keyframes glow{50%{opacity:.45}}
+.where{text-align:center;font-size:34px;font-weight:800;letter-spacing:-.045em;line-height:1.2}.left{text-align:center;font-size:19px;font-weight:700;color:#1e4a5c;margin-top:2px;font-variant-numeric:tabular-nums}
+.go{min-height:76px;border-radius:28px;font-size:23px;margin-top:16px;box-shadow:0 18px 30px -14px rgba(2,100,150,.7)}.go .i{width:30px;height:30px}
+.slots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.slot{background:rgba(255,255,255,.88);border-radius:24px;padding:9px 12px 9px 8px;display:flex;align-items:center;gap:8px;font-weight:750}.slot img{width:52px;height:52px;object-fit:contain}.slot.no img{filter:grayscale(.8);opacity:.5}.slot small{display:block;color:var(--sub);font-weight:650;font-size:13px}.slot b{font-size:17px}
+.hero{width:min(230px,28dvh);margin:0 auto;aspect-ratio:1;object-fit:contain}.qc{background:#fff;border-radius:32px;padding:22px 22px 24px;text-align:center;box-shadow:var(--sh);margin:14px 0 12px}.qc p{font-size:24px;font-weight:800;letter-spacing:-.04em;line-height:1.35;margin-top:8px}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:16px;text-align:center}.wk span{font-weight:700;font-size:14px;color:var(--sub)}.wk div{aspect-ratio:1;border-radius:16px;background:#f0f6f9;display:grid;place-items:center}.wk img{width:86%;height:86%;object-fit:contain}
+</style></head><body><div class="app" id="app"></div>
+<script src="../ui/icons.js"></script><script src="../ui/ui.js"></script>
 <script>
 const PART=['윗니 바깥쪽','윗니 안쪽','윗니 씹는 면','아랫니 바깥쪽','아랫니 안쪽','아랫니 씹는 면'];
-const QS=['오늘 가장 고마웠던 일은 무엇인가요?','오늘 나를 웃게 한 일은 무엇인가요?','오늘 조금 속상했던 일이 있었나요?','내일 가장 기대되는 일은 무엇인가요?','오늘 누군가를 도와준 일이 있나요?'];
-const st=store('brushing-v1',()=>({sec:20,sound:true,qs:[]})),S=st.d;
-/* 1초씩 빼지 않아요. 시작한 시각과 지금 시각을 비교해서 흐른 시간을 알아내요 */
-let base=0,from=0,run=false,part=-1,tick=0,lock=null,ac=null;
-const passed=(now=Date.now())=>base+(run?now-from:0),all=()=>S.sec*6*1000;
-const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
-/* 이 그림: 위쪽 활 모양이 윗니, 아래쪽이 아랫니. 한 활을 바깥, 씹는 면, 안쪽 세 줄로 나눠요 */
-const pt=(up,r,deg)=>{const a=deg*Math.PI/180;return[200+r*1.02*Math.cos(a),(up?192:208)+(up?-1:1)*r*.98*Math.sin(a)]};
-function arc(up,r){let d='';for(let g=8;g<=172;g+=4){const[x,y]=pt(up,r,g);d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d}
-function mouth(svg,now,clean){svg.replaceChildren();
-  svg.append(sv('circle',{cx:200,cy:200,r:186,fill:'none',stroke:'#cfe5e6','stroke-width':16}));const C=2*Math.PI*186;
-  svg.append(sv('circle',{id:'ring',cx:200,cy:200,r:186,fill:'none',stroke:'#0f7480','stroke-width':16,'stroke-linecap':'round','stroke-dasharray':C,'stroke-dashoffset':0,transform:'rotate(-90 200 200)'}));
-  svg.append(sv('circle',{cx:200,cy:200,r:168,fill:'#f7b9b4'}),sv('ellipse',{cx:200,cy:200,rx:66,ry:58,fill:'#c85f63'}));
-  [true,false].forEach((up,k)=>{for(let i=0;i<10;i++){const g=16+i*16.4,[x,y]=pt(up,118,g),rot=(up?90-g:g-90);svg.append(sv('rect',{x:x-17,y:y-27,width:34,height:54,rx:12,fill:'#fff',stroke:'#7aa5a8','stroke-width':3,transform:`rotate(${rot} ${x} ${y})`}))}
-    [[151,0],[85,1],[118,2]].forEach(([r,j])=>{const id=k*3+j;if(id===now)svg.append(sv('path',{d:arc(up,r),fill:'none',stroke:'#ffb000','stroke-width':j===2?22:18,'stroke-linecap':'round',class:'on',opacity:.9}));else if(clean>id)svg.append(sv('path',{d:arc(up,r),fill:'none',stroke:'#58c08a','stroke-width':5,'stroke-linecap':'round','stroke-dasharray':'2 14'}))})})}
-function germs(n){$('germs').replaceChildren(...PART.map((_,i)=>el('img',{src:'../img/germ.png',alt:'',className:i<n?'gone':i===n?'now':''})))}
-function beep(hz=660,n=1){if(!S.sound||!ac)return;for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.22;o.frequency.value=hz*(1+i*.25);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)}}
+const QS=['오늘 가장 고마웠던 일은 무엇인가요?','오늘 나를 웃게 한 일은 무엇인가요?','오늘 조금 속상했던 일이 있었나요?','내일 가장 기대되는 일은 무엇인가요?','오늘 누군가를 도와준 일이 있나요?','지금 옆에 있는 가족의 좋은 점은 무엇인가요?'];
+const st=store('brushing-v1',()=>({sec:20,qs:[],cur:0,log:{}})),S=st.d;
+const demo=()=>{const t=dayKey(),L=p=>{const o={};p.split(' ').forEach((x,i)=>o[dayAdd(t,-i)]=x==='.'?'':x);return o};return{cur:4,log:{4:L('a ab ab b ab ab a'),3:L('a ab ab ab ab a ab'),1:L('a ab ab ab ab ab ab'),2:L('a ab a ab ab ab b')}}};
+const me=()=>who(S.cur)||(S.cur=(fam().find(p=>p.face==='boy'||p.face==='girl')||fam()[0]).id,who(S.cur)),log=(id=me().id)=>S.log[id]||(S.log[id]={});
+const now=()=>new Date().getHours()<14?'a':'b',has=(k,s,id)=>(log(id)[k]||'').includes(s);
+/* 1초씩 빼지 않아요. 시작한 시각과 지금 시각을 견주어 흐른 시간을 알아내요 */
+let base=0,t0=0,run=false,part=-1,tick=0,lock=null,tab='home',view='ready',qi=0;const passed=()=>base+(run?Date.now()-t0:0),all=()=>S.sec*6000;
 async function awake(on){try{if(on&&'wakeLock'in navigator)lock=await navigator.wakeLock.request('screen');else if(lock){await lock.release();lock=null}}catch(e){}}
-function draw(){const p=passed(),left=Math.max(0,all()-p),n=Math.min(6,Math.floor(p/(S.sec*1000)));
-  if(n>=6){finish();return}
-  if(n!==part){const moved=part>=0&&run;part=n;mouth($('svg'),p||run?n:-1,p||run?n:0);germs(p||run?n:-1);if(moved)beep()}
-  $('ring').setAttribute('stroke-dashoffset',2*Math.PI*186*(1-left/all()));const s=Math.ceil(left/1000);
-  $('where').textContent=p||run?PART[n]:`${Math.floor(all()/60000)}분${all()%60000?' '+all()%60000/1000+'초':''} 동안 닦아요`;$('time').textContent=p||run?`${Math.floor(s/60)}분 ${s%60}초 남았어요`:'이 여섯 곳을 차례로 알려 드려요';
-  $('go').textContent=run?'잠깐 멈추기':p?'이어서 하기':'시작하기'}
-function loop(){clearInterval(tick);tick=setInterval(draw,200)}
-function reset(){clearInterval(tick);run=false;base=0;part=-1;awake(false);$('done').hidden=true;$('play').hidden=false;draw()}
-let qi=0;const qs=()=>[...QS,...S.qs];
-function finish(){clearInterval(tick);run=false;base=0;part=-1;awake(false);beep(520,4);$('play').hidden=true;$('done').hidden=false;qi=Math.floor(Math.random()*qs().length);$('q').textContent=qs()[qi];
-  $('smile').innerHTML='<circle cx="100" cy="100" r="92" fill="#ffd36b" stroke="#3b2f28" stroke-width="5"/><circle cx="68" cy="80" r="9" fill="#3b2f28"/><circle cx="132" cy="80" r="9" fill="#3b2f28"/><path d="M48 112Q100 118 152 112Q144 164 100 164Q56 164 48 112Z" fill="#fff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/><path d="M82 115V160M118 115V160" stroke="#b9cfd0" stroke-width="3"/>'}
-$('go').onclick=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(run){base=passed();run=false;clearInterval(tick);awake(false)}else{from=Date.now();run=true;if(!base)beep();part=-1;loop();awake(true)}draw()};
-$('re').onclick=$('home').onclick=reset;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run){awake(true);draw()}});
-$('opt').onclick=()=>{if(run)$('go').click();secs();$('snd').checked=S.sound;$('set').showModal()};
-const secs=()=>$('secs').replaceChildren(...[20,25,30].map(s=>{const b=el('button',{textContent:`${s}초 (모두 ${s*6/60}분)`,onclick:()=>{S.sec=s;st.save();secs()}});b.setAttribute('aria-pressed',S.sec===s);return b}));
-$('ok').onclick=()=>{S.sound=$('snd').checked;st.save();$('set').close();reset()};
-$('nq').onclick=()=>{qi=(qi+1)%qs().length;$('q').textContent=qs()[qi]};$('aq').onclick=()=>{const q=(prompt('가족과 나누고 싶은 질문을 적어 주세요.')||'').trim().slice(0,40);if(q){S.qs.push(q);st.save();qi=qs().length-1;$('q').textContent=q}};
-draw();
+/* 입속 그림: 위아래 이를 활 모양으로 놓고, 한 활을 바깥, 안쪽, 씹는 면으로 나눠요 */
+const pt=(up,r,g)=>{const a=g*Math.PI/180;return[200+r*1.04*Math.cos(a),(up?190:210)+(up?-1:1)*r*.98*Math.sin(a)]},arc=(up,r)=>{let d='';for(let g=8;g<=172;g+=4){const[x,y]=pt(up,r,g);d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d},RAD=[150,84,118];
+function mouth(cur,clean){let h=`<defs><radialGradient id="lip" cx=".4" cy=".22" r=".95"><stop offset="0" stop-color="#ffb3a7"/><stop offset=".55" stop-color="#f77f78"/><stop offset="1" stop-color="#d9525a"/></radialGradient><radialGradient id="in" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#7d1c30"/><stop offset="1" stop-color="#a93347"/></radialGradient><linearGradient id="gum" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb0b3"/><stop offset="1" stop-color="#f2868f"/></linearGradient><radialGradient id="th" cx=".38" cy=".25" r=".95"><stop offset="0" stop-color="#fff"/><stop offset=".6" stop-color="#f6fbff"/><stop offset="1" stop-color="#cfe0ec"/></radialGradient><radialGradient id="tg" cx=".45" cy=".25" r=".9"><stop offset="0" stop-color="#ff9fa3"/><stop offset="1" stop-color="#e56873"/></radialGradient><filter id="sf" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#6b1226" flood-opacity=".35"/></filter><filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+  <ellipse cx="200" cy="200" rx="198" ry="194" fill="url(#lip)"/><path d="M70 92Q200 -8 330 92" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="9" stroke-linecap="round"/><ellipse cx="200" cy="200" rx="171" ry="167" fill="url(#in)"/><ellipse cx="200" cy="222" rx="74" ry="66" fill="url(#tg)"/><path d="M200 186V262" stroke="#cf5563" stroke-width="5" stroke-linecap="round" opacity=".55"/>`;
+  for(const up of[true,false]){const k=up?0:3,on=cur>=k&&cur<k+3,dim=cur>=0&&!on;h+=`<g opacity="${dim?.62:1}"><path d="${arc(up,146)}" fill="none" stroke="url(#gum)" stroke-width="34" stroke-linecap="round"/><g filter="url(#sf)">`;const N=10;for(let i=0;i<N;i++){const g=14+i*(152/(N-1)),[x,y]=pt(up,116,g),rot=up?90-g:g-90,w=[36,36,35,36,38][Math.min(i,N-1-i)],l=[50,52,54,57,60][Math.min(i,N-1-i)];h+=`<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="${-w/2}" y="${-l/2}" width="${w}" height="${l}" rx="14" fill="url(#th)"/><rect x="${-w/2+6}" y="${-l/2+6}" width="7" height="${l*.36}" rx="3.5" fill="#fff"/></g>`}h+='</g></g>';
+    if(on){const j=cur-k,d=arc(up,RAD[j]),w=j===2?30:22;h+=`<g class="zone"><path d="${d}" fill="none" stroke="#ffb300" stroke-width="${w+14}" stroke-linecap="round" filter="url(#gl)" opacity=".8"/><path d="${d}" fill="none" stroke="#ffc52e" stroke-width="${w}" stroke-linecap="round" opacity=".86"/></g>`}
+    if(clean>=k+3)for(const g of[28,66,112,150]){const[x,y]=pt(up,118,g);h+=`<path transform="translate(${x} ${y})" d="M0 -14Q2 -2 14 0Q2 2 0 14Q-2 2 -14 0Q-2 -2 0 -14Z" fill="#fff" stroke="#36c6e8" stroke-width="2.5"/>`}}
+  const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 400 400');s.setAttribute('class','m');s.setAttribute('aria-hidden','true');s.innerHTML=h;return s}
+const GP=[[9,24],[7,60],[23,90],[77,90],[93,60],[91,24]];
+function draw(){document.body.classList.toggle('pm',now()==='b');const run_=view==='play';
+  $('app').replaceChildren(...(view==='done'?done():tab==='log'?[bar(),...record()]:[run_?null:bar(),...home()]).filter(Boolean),...(run_||view==='done'?[]:[tabs([['home','timer','양치하기'],['log','calendar-days','기록 보기']],tab,k=>{tab=k;draw();scrollTo(0,0)})]));if(view!=='done'&&tab==='home')update()}
+let R={};
+function home(){const go=view==='play',C=2*Math.PI*191,s=el('div',{className:'stage'+(go?' big':'')}),r=document.createElementNS('http://www.w3.org/2000/svg','svg');r.setAttribute('viewBox','0 0 400 400');r.setAttribute('class','r');r.setAttribute('aria-hidden','true');r.innerHTML=`<circle cx="200" cy="200" r="191" fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="17"/><circle id="ring" cx="200" cy="200" r="191" fill="none" stroke="${now()==='b'?'#4457c9':'#0a93c9'}" stroke-width="17" stroke-linecap="round" stroke-dasharray="${C}" transform="rotate(-90 200 200)"/>`;
+  const p=go?Math.min(5,Math.floor(passed()/(S.sec*1000))):-1;part=p;s.append(r,mouth(p,p));GP.forEach(([x,y],i)=>s.append(el('img',{className:'germ'+(i<p?' gone':i===p?' now':''),src:`i/germ${i%3}.webp`,alt:'',style:`left:${x}%;top:${y}%`})));if(go)s.append(R.brush=el('img',{className:'brush',src:'i/brush.webp',alt:''}));
+  R.where=el('div',{className:'where'});R.left=el('div',{className:'left'});R.where.setAttribute('role','status');R.go=btn('cta go','',toggle);const t=dayKey(),slot=(k,n,i)=>el('div',{className:'slot'+(has(t,k)?'':' no')},el('img',{src:`i/${i}.webp`,alt:''}),el('span',{},el('b',{textContent:n}),el('small',{textContent:has(t,k)?'반짝반짝 닦았어요':'아직이에요'})));
+  return[el('div',{className:'top',style:'margin-bottom:4px'},go?btn('ib',ic('x'),()=>{stop();view='ready';draw()},{ariaLabel:'그만두기'}):homeBtn(),go?el('div',{className:'sp bold',style:'text-align:center;font-size:19px',textContent:`${me().name}의 양치 시간`}):el('h1',{className:'sp',textContent:now()==='a'?'좋은 아침, 양치해요':'자기 전에 양치해요'}),go?btn('ib',ic('rotate-ccw'),()=>{base=0;t0=Date.now();draw()},{ariaLabel:'처음부터 하기'}):btn('ib',ic('settings-2'),settings,{ariaLabel:'시간과 소리 바꾸기'})),
+    go?null:el('div',{className:'whos'},famRow(me().id,q=>{S.cur=q.id;st.save();Snd.tap();draw()},46)),s,R.where,R.left,R.go,go?null:el('div',{className:'slots'},slot('a','아침','sun'),slot('b','저녁','moon'))]}
+function update(){const p=passed(),left=Math.max(0,all()-p),n=Math.floor(p/(S.sec*1000));if(view==='play'){if(n>=6)return finish();if(n!==part&&n<6){Snd.bell();buzz(40);draw();return}$('ring').setAttribute('stroke-dashoffset',2*Math.PI*191*(1-left/all()));
+    const up=n<3,g=90+72*Math.sin(p/900),[x,y]=pt(up,RAD[n%3],g);if(R.brush){R.brush.style.left=(9+x/400*82)+'%';R.brush.style.top=(9+y/400*82)+'%'}const s=Math.ceil(left/1000);R.where.textContent=PART[n];R.left.textContent=`${Math.floor(s/60)}분 ${pad(s%60)}초 남았어요`;R.go.replaceChildren(ic(run?'pause':'play'),run?'잠깐 멈추기':'이어서 하기')}
+  else{R.where.textContent=`${Math.floor(all()/60000)}분${all()%60000?` ${all()%60000/1000}초`:''}, 여섯 곳`;R.left.textContent='닦을 곳이 노랗게 반짝여요';R.go.replaceChildren(ic('play'),'시작하기')}}
+function toggle(){if(view!=='play'){view='play';base=0;t0=Date.now();run=true;Snd.bell();awake(true);clearInterval(tick);tick=setInterval(update,200);draw();return}if(run){base=passed();run=false;awake(false)}else{t0=Date.now();run=true;awake(true)}update()}
+const stop=()=>{clearInterval(tick);run=false;base=0;part=-1;awake(false)},qs=()=>[...QS,...S.qs];
+function finish(){stop();const t=dayKey(),L=log();if(!has(t,now()))L[t]=(L[t]||'')+now();st.save();view='done';qi=Math.floor(Math.random()*qs().length);draw();Snd.win();buzz([30,60,30]);confetti(160)}
+function done(){const q=el('p',{textContent:qs()[qi]});return[el('div',{className:'top'},el('h1',{className:'sp',style:'text-align:center;font-size:32px',textContent:'반짝반짝, 다 닦았어요!'})),el('img',{className:'hero pop',src:'i/hero.webp',alt:''}),el('div',{className:'qc'},el('div',{className:'mut bold',textContent:'이제 가족과 이야기해 볼까요?'}),q),el('div',{className:'two'},btn('cta',[ic('shuffle',20),'다른 질문 보기'],()=>{qi=(qi+1)%qs().length;q.textContent=qs()[qi];Snd.pop()},{style:'font-size:17px'}),btn('cta',[ic('plus',20),'질문 더하기'],()=>sheet('우리 가족만의 질문',close=>{const i=el('input',{maxLength:40,placeholder:'예) 오늘 하늘은 무슨 색이었나요?'});return[el('label',{className:'f'},'가족과 나누고 싶은 질문'),i,el('div',{style:'height:16px'}),btn('cta','더하기',()=>{const v=i.value.trim();if(!v)return i.focus();S.qs.push(v);st.save();qi=qs().length-1;q.textContent=v;close()})]}),{style:'font-size:17px;background:#fff;color:var(--main)'})),el('div',{style:'height:10px'}),btn('cta','다음 사람 양치하기',()=>{const F=fam(),i=F.findIndex(p=>p.id===me().id);S.cur=F[(i+1)%F.length].id;st.save();view='ready';draw()},{style:'background:transparent;color:#1e4a5c'}),btn('cta','처음으로 가기',()=>{view='ready';draw()},{style:'background:transparent;color:#1e4a5c;min-height:48px'})]}
+function record(){const t=dayKey(),D=Array.from({length:7},(_,i)=>dayAdd(t,i-6)),n=id=>D.reduce((s,d)=>s+(log(id)[d]||'').length,0);
+  return[el('div',{className:'top'},homeBtn(),el('h1',{className:'sp',textContent:'일주일의 반짝임'})),...fam().map(p=>el('div',{className:'card'},el('div',{className:'row'},face(p,46),el('h2',{className:'sp',textContent:p.name}),el('span',{className:'num',style:'font-size:21px',textContent:`${n(p.id)}번`})),el('div',{className:'wk'},D.map(d=>el('span',{textContent:d===t?'오늘':WD[asDay(d).getDay()]})),['a','b'].flatMap(s=>D.map(d=>{const e=el('div',{},has(d,s,p.id)?el('img',{src:`i/${s==='a'?'sun':'moon'}.webp`,alt:''}):null);e.setAttribute('aria-label',`${nice(d)} ${s==='a'?'아침':'저녁'} ${has(d,s,p.id)?'닦음':'기록 없음'}`);return e})))))]}
+function settings(){sheet('시간과 소리',close=>{const g=el('div',{className:'icg',style:'grid-template-columns:repeat(3,1fr);margin:16px 0 8px'}),d=()=>g.replaceChildren(...[20,25,30].map(s=>btn('press',[el('b',{style:'font-size:22px;font-weight:800',textContent:`${s*6/60}분`}),`한 곳 ${s}초`],()=>{S.sec=s;st.save();d()},{ariaPressed:String(S.sec===s),style:'padding:18px 4px'})));d();return[g,el('label',{className:'sw'},el('span',{className:'sp',textContent:'소리 켜기'}),el('input',{type:'checkbox',checked:Snd.on,onchange:e=>setSound(e.target.checked)})),el('div',{style:'height:8px'}),btn('cta soft',[ic('users'),'가족 고치기'],()=>{close();setTimeout(()=>familySheet(draw),220)}),el('div',{style:'height:10px'}),btn('cta','다 골랐어요',close)]},{onclose:draw})}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(run)awake(true);if(view==='play')update()}});
+const bar=starter(st,demo,()=>{tab='home';view='ready';draw()},{title:'반짝 2분',sub:'그림만 따라가면 구석구석 다 닦을 수 있어요.',img:'i/hero.webp',points:[['sparkles','닦을 곳이 노랗게 반짝여요'],['timer','한 곳에 20초씩, 모두 2분이에요'],['message-circle-heart','끝나면 가족 이야기를 나눠요']]});draw();
 </script></body></html>

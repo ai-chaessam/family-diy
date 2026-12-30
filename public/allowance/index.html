@@ -1,73 +1,86 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>용돈 기입장</title><meta property="og:title" content="용돈 기입장"><meta property="og:description" content="쓰기 전에 잠깐 멈추도록 도와주는 용돈 기입장"><meta property="og:image" content="https://family-diy.chaessam.com/img/og.png"><meta property="og:type" content="website"><link rel="stylesheet" href="../app.css">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>내 용돈 · 용돈 기입장</title><meta name="description" content="목표까지 차오르는 유리병과 하루 생각하기가 있는 용돈 기입장"><meta name="theme-color" content="#f1f6f2">
+<link rel="icon" href="../img/icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><link rel="stylesheet" href="../ui/ui.css">
 <style>
-:root{--main:#2563a8}
-.left{text-align:center;padding:18px 12px}.left b{display:block;font-size:42px;line-height:1.2;letter-spacing:-1px}
-.in{background:var(--ok)}.out{background:var(--main)}
-.amt{font-weight:800;font-size:18px;white-space:nowrap}.plus{color:var(--ok)}.minus{color:var(--main)}
-.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.moods button{flex-direction:column;min-height:84px;font-size:15px;gap:4px}.moods button[aria-pressed=true]{background:#5b4a3f;color:#fff}
-svg.m{width:36px;height:36px;flex:none}
-</style></head><body><main>
-<section id="home">
-  <h1>용돈 기입장</h1>
-  <div class="card left"><span>지금 남은 돈</span><b id="left"></b></div>
-  <div class="card"><div class="row"><div class="sp"><strong id="gName"></strong></div><button class="mini" id="goal">목표 바꾸기</button></div><div class="bar"><i id="gBar"></i></div><span id="gText"></span></div>
-  <div class="two"><button class="big in" id="bIn">받았어요</button><button class="big out" id="bOut">썼어요</button></div>
-  <button class="go" id="bWish" style="background:#7b3fa0">하루 생각하기</button>
-  <div class="note" id="say"></div>
-  <h2>최근 기록</h2><div id="list"></div>
-  <h2>기록 지키기</h2><p>기록은 이 기기에만 있어요. 가끔 파일로 내려받아 두세요.</p>
-  <div class="two"><button id="exp">파일로 내려받기</button><button id="imp">파일 불러오기</button></div><input type="file" id="file" accept="application/json,.json" hidden>
-</section>
-<section id="wish" hidden>
-  <h1>하루 생각하기</h1><p>사고 싶은 물건을 적어 두면 하루 뒤에 다시 물어볼게요.</p>
-  <form id="wf" class="card"><label for="wn">사고 싶은 물건</label><input id="wn" maxlength="20"><label for="wp">가격</label><input id="wp" inputmode="numeric" placeholder="예) 7000"><div class="msg" id="wm" role="status"></div><button class="go" style="margin-top:4px">적어 두기</button></form>
-  <div id="wl"></div><div class="note" id="kept"></div><button class="go" id="back">용돈 기입장으로 가기</button>
-</section>
-<a class="home" href="../">다른 앱 보기</a></main>
-<dialog id="dlg"><form id="f"><h2 id="dt"></h2><label for="fa">금액</label><input id="fa" inputmode="numeric" placeholder="예) 1500"><label for="fk">종류</label><select id="fk"></select><label for="fm">메모</label><input id="fm" maxlength="20"><label for="fd">날짜</label><input id="fd" type="date"><div id="moodBox"><label>사고 나니 기분이 어떤가요?</label><div class="moods" id="moods"></div></div><div class="msg" id="fmsg" role="status"></div><div class="two"><button type="button" id="no">그만두기</button><button class="big out" style="min-height:46px;font-size:17px">저장하기</button></div></form></dialog>
-<script src="../app.js"></script>
+:root{--main:#0a8f4d;--tint:#dff5e8;--bg:#f1f6f2}
+.own{display:flex;align-items:center;gap:10px;font-size:21px;font-weight:800;letter-spacing:-.035em;min-height:48px}
+.wal{position:relative;border-radius:32px;background:linear-gradient(160deg,#b9f0cd 0,#d9f8e3 45%,#fdf6d6 100%);padding:22px 22px 20px;margin-bottom:12px;overflow:hidden;box-shadow:var(--sh)}
+.wal .lab{font-weight:700;color:#2b6145;font-size:16px}.wal .amt{font-size:48px;margin-top:2px;position:relative;z-index:2}.wal .jar{position:absolute;right:-6px;top:58px;width:196px;height:196px;filter:drop-shadow(0 18px 18px rgba(20,90,50,.22))}
+.goal{display:block;text-align:left;width:172px;margin-top:22px;position:relative;z-index:2}.goal img{width:64px;height:64px;object-fit:contain;margin:0 0 6px -4px}.goal b{font-size:19px;font-weight:800;letter-spacing:-.03em;display:block;line-height:1.25}.goal span{color:#2b6145;font-weight:650;font-size:15px;display:flex;align-items:center;gap:3px;margin-top:2px}
+.gb{height:18px;border-radius:9px;background:rgba(10,90,50,.13);margin-top:16px;position:relative;z-index:2;overflow:hidden}.gb i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#12b76a,#0a8f4d);transition:width .9s var(--ease)}.gt{display:flex;justify-content:space-between;font-weight:750;font-size:15px;margin-top:9px;color:#1d5638;position:relative;z-index:2}
+.act{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-bottom:12px}.act button{background:var(--card);border-radius:26px;box-shadow:var(--sh);display:flex;align-items:center;gap:8px;padding:10px 8px 10px 12px;font-weight:800;font-size:18.5px;letter-spacing:-.04em;white-space:nowrap}.act img{width:60px;height:60px;object-fit:contain}@media(max-width:359px){.act img{width:46px;height:46px}.act button{font-size:17px;gap:6px;padding-left:8px}.wal .amt{font-size:42px}.wal .jar{width:164px;height:164px;top:74px}}
+.say{display:flex;gap:13px;align-items:center;background:#fff8dc;border-radius:24px;padding:15px 18px;font-weight:650;line-height:1.45}.say svg{flex:none}
+.tx{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:9px 0}.tx .p{width:54px;height:54px;border-radius:18px;background:#f0f6f2;display:grid;place-items:center;flex:none;position:relative}.tx .p img{width:42px;height:42px;object-fit:contain}.tx .p svg{position:absolute;right:-5px;bottom:-4px;border-radius:50%;box-shadow:0 0 0 2.5px #fff}.tx b{display:block;font-weight:750;font-size:17px}.tx small{color:var(--sub);font-weight:600;font-size:14px}.tx .num{font-size:18px;font-weight:750}.tx .in{color:var(--main)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#eef1f0;border-radius:18px;padding:4px;margin:12px 0 0}.seg button{min-height:46px;border-radius:15px;font-weight:750;color:var(--sub)}.seg button[aria-pressed=true]{background:#fff;color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.09)}
+.big{font-size:46px;text-align:center;margin:26px 0 14px;min-height:52px}.big.z{color:#a9b0ba}.q{display:flex;gap:7px;justify-content:center}.q button{min-height:42px;border-radius:14px;background:#eef3f0;padding:0 13px;font-weight:700;font-size:15px}
+.md{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.md button{border-radius:20px;background:#f5f6f9;padding:12px 4px 10px;font-weight:700;display:grid;justify-items:center;gap:6px}.md button[aria-pressed=true]{background:var(--tint);box-shadow:inset 0 0 0 2.5px var(--main)}
+.wish{display:flex;align-items:center;gap:14px}.wish .p{width:76px;height:76px;border-radius:24px;background:#f0f6f2;display:grid;place-items:center;flex:none}.wish .p img{width:60px;height:60px;object-fit:contain}.wish b{font-size:19px;font-weight:800;letter-spacing:-.03em;display:block}
+.keep{background:linear-gradient(140deg,#ffb199,#ff8f7a);border-radius:30px;padding:22px;position:relative;overflow:hidden;color:#4a130a;margin-bottom:14px;box-shadow:0 18px 32px -18px rgba(220,80,50,.6)}.keep img{position:absolute;right:4px;bottom:-14px;width:150px;height:150px;object-fit:contain}.keep .num{font-size:40px;margin:3px 0 8px}
+.bars .b{display:grid;grid-template-columns:46px 1fr;gap:12px;align-items:center;margin-top:13px}.bars img{width:46px;height:46px;object-fit:contain}.bars .t{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px}.bars .g{height:12px;border-radius:6px;background:#eef3f0}.bars .g i{display:block;height:100%;border-radius:6px;background:#0a8f4d;min-width:12px}
+.feel{display:flex;align-items:center;gap:12px;padding:12px 0;border-top:1.5px solid var(--line)}.feel:first-of-type{border:0}.feel .l{flex:1;display:flex;flex-wrap:wrap;gap:2px}.feel .l img{width:36px;height:36px;object-fit:contain}
+</style></head><body><div class="app" id="app"></div>
+<script src="../ui/icons.js"></script><script src="../ui/ui.js"></script>
 <script>
-const KIND={in:['용돈','선물','심부름','기타'],out:['간식','문구','장난감','선물','기타']};
-const MOOD={good:['기뻐요','#ffd36b','M11 22q7 8 14 0'],ok:['그저 그래요','#e6ddd2','M12 24h12'],bad:['아쉬워요','#bcd4ec','M11 26q7-7 14 0']};
-const DAY=864e5;
-const st=store('allowance-v1',()=>({tx:[],goal:{name:'보드게임',amt:20000},wish:[],kept:0}));const S=st.d;
-/* 남은 돈은 따로 적어 두지 않고 기록에서 늘 새로 계산해요 */
-const total=tx=>tx.reduce((s,x)=>s+(x.type==='in'?x.amt:-x.amt),0);
-const num=t=>{const s=String(t).replace(/[,\s원]/g,'');return/^\d{1,8}$/.test(s)&&+s>0?+s:null};
-const mood=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 36 36');s.setAttribute('class','m');s.setAttribute('aria-hidden','true');s.innerHTML=`<circle cx="18" cy="18" r="16" fill="${MOOD[k][1]}" stroke="#3b2f28" stroke-width="2"/><circle cx="12.5" cy="15" r="2" fill="#3b2f28"/><circle cx="23.5" cy="15" r="2" fill="#3b2f28"/><path d="${MOOD[k][2]}" fill="none" stroke="#3b2f28" stroke-width="2.4" stroke-linecap="round"/>`;return s};
-function draw(){
-  const t=total(S.tx),g=S.goal;$('left').textContent=won(t);$('gName').textContent='저금 목표: '+g.name;
-  $('gBar').style.width=Math.max(0,Math.min(100,t/g.amt*100))+'%';$('gText').textContent=t>=g.amt?'목표만큼 모았어요!':`${won(g.amt-Math.max(0,t))} 더 모으면 돼요`;
-  const m=dayKey().slice(0,7),out=S.tx.filter(x=>x.type==='out'&&x.date.startsWith(m)),good={};
-  out.filter(x=>x.mood==='good').forEach(x=>good[x.kind]=(good[x.kind]||0)+1);const best=Object.entries(good).sort((a,b)=>b[1]-a[1])[0];
-  $('say').textContent=t<0?'적은 돈이 받은 돈보다 많아요. 빠진 기록이 있는지 살펴볼까요?':best?`이번 달에 나를 가장 기쁘게 한 것은 ‘${best[0]}’이에요. 다음에는 어떻게 쓰고 싶나요?`:'오늘 쓴 돈을 적어 볼까요? 1분이면 충분해요.';
-  const L=S.tx.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.id-a.id);
-  $('list').replaceChildren(...(L.length?L.map(x=>el('div',{className:'item'},x.mood?mood(x.mood):null,el('div',{className:'sp'},el('strong',{textContent:x.memo||x.kind}),el('small',{textContent:`${+x.date.slice(5,7)}월 ${+x.date.slice(8)}일 · ${x.kind}`})),el('span',{className:'amt '+(x.type==='in'?'plus':'minus'),textContent:(x.type==='in'?'+':'-')+won(x.amt)}),el('button',{className:'mini',textContent:'고치기',onclick:()=>open_(x.type,x)}))):[el('p',{textContent:'아직 기록이 없어요. 받은 돈부터 적어 보세요.'})]));
-}
-let cur=null,cm='';
-function moods(){ $('moods').replaceChildren(...Object.keys(MOOD).map(k=>{const b=el('button',{type:'button',onclick:()=>{cm=cm===k?'':k;moods()}},mood(k),MOOD[k][0]);b.setAttribute('aria-pressed',cm===k);return b}))}
-function open_(type,x,pre={}){cur={type,x,pre};cm=x&&x.mood||'';$('dt').textContent=x?'기록 고치기':type==='in'?'받은 돈 적기':'쓴 돈 적기';$('fa').value=x?x.amt:pre.amt||'';$('fm').value=x?x.memo:pre.memo||'';$('fd').value=x?x.date:dayKey();
-  $('fk').replaceChildren(...KIND[type].map(k=>el('option',{textContent:k,selected:x&&x.kind===k})));$('moodBox').hidden=type==='in';moods();$('fmsg').textContent='';$('no').textContent=x?'기록 지우기':'그만두기';$('dlg').showModal()}
-$('no').onclick=()=>{if(cur.x){S.tx.splice(S.tx.indexOf(cur.x),1);st.save();draw()}$('dlg').close()};
-$('f').onsubmit=e=>{e.preventDefault();const a=num($('fa').value);if(!a){$('fmsg').textContent='금액은 0보다 큰 숫자로 적어 주세요.';return}
-  const v={type:cur.type,amt:a,kind:$('fk').value,memo:$('fm').value.trim(),date:$('fd').value||dayKey(),mood:cur.type==='out'?cm:''};
-  if(cur.x)Object.assign(cur.x,v);else S.tx.push({id:Date.now(),...v});if(cur.pre.done)cur.pre.done();st.save();$('dlg').close();draw();if(!$('wish').hidden)drawW()};
-$('bIn').onclick=()=>open_('in');$('bOut').onclick=()=>open_('out');
-$('goal').onclick=()=>{const n=prompt('무엇을 위해 모으나요?',S.goal.name);if(!n)return;const a=num(prompt('얼마를 모을까요?',S.goal.amt)||'');if(!a){alert('금액은 0보다 큰 숫자로 적어 주세요.');return}S.goal={name:n.trim().slice(0,15)||S.goal.name,amt:a};st.save();draw()};
-function drawW(){
-  const now=Date.now();$('wl').replaceChildren(...S.wish.map(w=>{const left=w.at+DAY-now,all=Math.ceil(left/6e4),h=Math.floor(all/60),m=all%60,ready=left<=0;
-    const c=el('div',{className:'card'},el('div',{className:'row'},el('strong',{className:'sp',textContent:w.name}),el('span',{className:'amt',textContent:won(w.price)})));
-    if(!ready)c.append(el('p',{style:'margin:6px 0 0',textContent:h?`${h}시간${m?` ${m}분`:''} 뒤에 다시 물어볼게요.`:`${m}분 뒤에 다시 물어볼게요.`}));
-    else c.append(el('p',{style:'margin:6px 0 0;font-weight:700;color:var(--ink)',textContent:'아직도 사고 싶나요?'}),el('div',{className:'two',style:'margin-top:6px'},el('button',{className:'out',style:'color:#fff',textContent:'살래요',onclick:()=>open_('out',null,{amt:w.price,memo:w.name,done:()=>S.wish.splice(S.wish.indexOf(w),1)})}),el('button',{className:'in',style:'color:#fff',textContent:'안 살래요',onclick:()=>{S.kept+=w.price;S.wish.splice(S.wish.indexOf(w),1);st.save();drawW()}})));return c}));
-  $('kept').textContent=S.kept?`내가 지킨 돈 ${won(S.kept)}`:'기다린 뒤에 사지 않기로 하면 ‘내가 지킨 돈’에 더해 드려요.'}
-$('wf').onsubmit=e=>{e.preventDefault();const n=$('wn').value.trim(),p=num($('wp').value);if(!n||!p){$('wm').textContent=n?'가격은 0보다 큰 숫자로 적어 주세요.':'물건 이름을 적어 주세요.';return}S.wish.push({id:Date.now(),name:n,price:p,at:Date.now()});st.save();e.target.reset();$('wm').textContent='';drawW()};
-const go=w=>{$('home').hidden=w;$('wish').hidden=!w;w?drawW():draw();scrollTo(0,0)};$('bWish').onclick=()=>go(true);$('back').onclick=()=>go(false);
-$('exp').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),download:`용돈기입장_${dayKey()}.json`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
-$('imp').onclick=()=>$('file').click();
-const clean=v=>{if(!v||!Array.isArray(v.tx))throw 0;const tx=v.tx.filter(x=>x&&num(x.amt)&&(x.type==='in'||x.type==='out')&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map((x,i)=>({id:+x.id||i,type:x.type,amt:+x.amt,kind:String(x.kind||'기타').slice(0,10),memo:String(x.memo||'').slice(0,20),date:x.date,mood:MOOD[x.mood]?x.mood:''}));
-  if(tx.length!==v.tx.length)throw 0;const g=v.goal&&num(v.goal.amt)?{name:String(v.goal.name).slice(0,15),amt:+v.goal.amt}:S.goal;return{tx,goal:g,wish:(Array.isArray(v.wish)?v.wish:[]).filter(w=>w&&w.name&&num(w.price)&&+w.at).map(w=>({id:+w.id||0,name:String(w.name).slice(0,20),price:+w.price,at:+w.at})),kept:Math.max(0,+v.kept||0)}};
-$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const v=clean(JSON.parse(await f.text()));if(confirm('지금 기록이 파일 속 기록으로 바뀌어요. 불러올까요?')){st.replace(v);draw()}}catch(x){alert('용돈 기입장에서 내려받은 파일이 아니에요. 기록은 그대로 두었어요.')}};
-draw();
+const OUT={snack:'간식',pencil:'문구',toy:'장난감',book:'책',game:'놀이',gift:'선물',bus:'교통',cap:'옷·모자'},IN={envelope:'용돈',pouch:'명절·생일',basket:'심부름',piggy:'저금'},NAME={...OUT,...IN};
+const MOOD={good:['기뻐요',['#ffe27a','#ffb921'],'M12.5 21.5q5.5 7 11 0Z'],ok:['그저 그래요',['#f2ead9','#d9c9a8'],'M13 23.5h10'],bad:['아쉬워요',['#c4defb','#7fb2ee'],'M12.8 25.2q5.2-5.4 10.4 0']};
+const DAY=864e5,kid=()=>(fam().find(p=>p.face==='girl'||p.face==='boy')||fam()[0]).id;
+const fresh=()=>({tx:[],goal:{name:'보드게임',amt:20000,icon:'game'},wish:[],saved:[]});
+const st=store('allowance-v2',()=>({cur:0,w:{}})),S=st.d;
+const demo=()=>{const t=dayKey(),n=Date.now(),x=(d,type,amt,kind,memo,mood='')=>({id:n-d*1e4,type,amt,kind,memo,date:dayAdd(t,-d),mood});
+  return{cur:3,w:{3:{goal:{name:'보드게임',amt:20000,icon:'game'},tx:[x(0,'out',1500,'snack','붕어빵','good'),x(1,'in',3000,'basket','화분 옮기기'),x(2,'out',1200,'pencil','고양이 스티커','bad'),x(3,'out',2000,'snack','동생과 떡볶이','good'),x(5,'out',2500,'book','중고 만화책','good'),x(6,'out',2000,'pencil','공책','ok'),x(8,'in',10000,'envelope','이번 달 용돈'),x(12,'in',5000,'pouch','할머니가 주신 돈'),x(16,'out',800,'bus','버스 타기','ok')],wish:[{id:1,name:'공룡 열쇠고리',price:4500,icon:'toy',at:n-DAY-6e4},{id:2,name:'파란 모자',price:12000,icon:'cap',at:n-6*36e5}],saved:[{name:'반짝이 슬라임',price:3000,icon:'toy'},{name:'뽑기 두 번',price:4000,icon:'game'}]}}}};
+{const o=peek('allowance-v1');if(o&&!st.has()&&o.tx&&o.tx.length){const k=kid(),m={간식:'snack',문구:'pencil',장난감:'toy',선물:'gift',용돈:'envelope',심부름:'basket'};S.cur=k;S.w[k]={goal:{icon:'game',...o.goal},tx:o.tx.map(x=>({...x,kind:m[x.kind]||(x.type==='in'?'envelope':'game')})),wish:(o.wish||[]).map(x=>({icon:'gift',...x})),saved:o.kept?[{name:'지난 기록',price:o.kept,icon:'piggy'}]:[]};st.save();st.has=()=>true}}
+const me=()=>who(S.cur)||who(S.cur=kid()),W=()=>S.w[me().id]||(S.w[me().id]=fresh());
+/* 남은 돈은 따로 적어 두지 않고, 기록에서 늘 새로 계산해요 */
+const total=tx=>tx.reduce((s,x)=>s+(x.type==='in'?x.amt:-x.amt),0),sum=(a,k)=>a.reduce((s,x)=>s+x[k],0);
+const pic=i=>el('img',{src:`i/${NAME[i]?i:'game'}.webp`,alt:''});
+let mid=0;const mood=(k,s=30)=>{const e=document.createElementNS('http://www.w3.org/2000/svg','svg'),g='mg'+(mid++);e.setAttribute('viewBox','0 0 36 36');e.setAttribute('width',s);e.setAttribute('height',s);e.setAttribute('role','img');e.setAttribute('aria-label',MOOD[k][0]);const[a,b]=MOOD[k][1];e.innerHTML=`<defs><radialGradient id="${g}" cx=".36" cy=".28" r=".9"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><circle cx="18" cy="18" r="17.5" fill="url(#${g})"/><ellipse cx="12.4" cy="15" rx="2.1" ry="2.7" fill="#2b2118"/><ellipse cx="23.6" cy="15" rx="2.1" ry="2.7" fill="#2b2118"/><path d="${MOOD[k][2]}" fill="${k==='good'?'#2b2118':'none'}" stroke="#2b2118" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>`;return e};
+let tab='home',mon=dayKey().slice(0,7);
+function draw(){const top=(h,b)=>el('div',{className:'top'},homeBtn(),el('h1',{className:'sp',textContent:h}),b);
+  $('app').replaceChildren(...[bar(),...({home,wish,look})[tab](top),tabs([['home','wallet','내 지갑'],['wish','hourglass','하루 생각'],['look','heart','돌아보기']],tab,k=>{tab=k;draw();scrollTo(0,0)})].filter(Boolean))}
+const pickMe=()=>sheet('누구의 용돈인가요?',close=>el('div',{className:'row',style:'justify-content:space-around;flex-wrap:wrap;margin:22px 0 10px'},famRow(me().id,p=>{S.cur=p.id;W();st.save();close();setTimeout(draw,200)},64)),{sub:'기록은 사람마다 따로 남아요.'});
+const row=x=>btn('tx',[el('span',{className:'p'},pic(x.kind),x.mood?mood(x.mood,22):null),el('span',{className:'sp'},el('b',{textContent:x.memo||NAME[x.kind]}),el('small',{textContent:`${x.date===dayKey()?'오늘':x.date===dayAdd(dayKey(),-1)?'어제':nice(x.date).replace(/ .요일/,'')} · ${NAME[x.kind]}`})),el('span',{className:'num'+(x.type==='in'?' in':''),textContent:(x.type==='in'?'+':'−')+x.amt.toLocaleString()})],()=>write(x.type,x),{ariaLabel:`${x.memo||NAME[x.kind]} ${won(x.amt)} 고치기`});
+let shown=null;
+function home(){const w=W(),t=total(w.tx),g=w.goal,r=Math.max(0,Math.min(1,t/g.amt)),lv=t<=0?0:Math.min(7,Math.max(1,Math.floor(r*7))),L=w.tx.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.id-a.id);
+  const n=el('div',{className:'num amt'});n._v=shown??t;roll(n,t,won);shown=t;const b=el('i',{style:`width:${r*100}%`});
+  const m=dayKey().slice(0,7),good={};w.tx.filter(x=>x.type==='out'&&x.mood==='good'&&x.date>=dayAdd(dayKey(),-30)).forEach(x=>good[x.kind]=(good[x.kind]||0)+1);const best=Object.entries(good).sort((a,b)=>b[1]-a[1])[0];
+  const says=t<0?'쓴 돈이 받은 돈보다 많아요. 빠진 기록이 있는지 살펴볼까요?':best?`요즘 나를 가장 기쁘게 한 것은 ‘${OUT[best[0]]}’이에요. 다음에는 어떻게 쓰고 싶나요?`:'오늘 쓴 돈을 적어 볼까요? 1분이면 충분해요.';
+  return[el('div',{className:'top'},homeBtn(),btn('own press sp',[face(me(),44),`${me().name}의 지갑`,ic('chevron-down',20)],pickMe),btn('ib',ic('plus'),()=>write('out'),{ariaLabel:'쓴 돈 적기'})),
+  el('div',{className:'wal'},el('div',{className:'lab',textContent:'지금 남은 돈'}),n,el('img',{className:'jar',src:`jar/${lv}.webp`,alt:''}),btn('goal press',[pic(g.icon),el('b',{textContent:g.name}),el('span',{},won(g.amt),ic('chevron-right',17))],goal,{ariaLabel:`저금 목표 ${g.name} 바꾸기`}),el('div',{className:'gb'},b),el('div',{className:'gt'},el('span',{textContent:t>=g.amt?'목표만큼 모았어요!':`${won(g.amt-Math.max(0,t))} 더 모으면 돼요`}),el('span',{textContent:`${Math.floor(r*100)}%`}))),
+  el('div',{className:'act'},btn('press',[pic('envelope'),'받았어요'],()=>write('in')),btn('press',[el('img',{src:'i/basket.webp',alt:''}),'썼어요'],()=>write('out'))),
+  el('div',{className:'say'},mood(best?'good':'ok',42),el('span',{className:'sp',textContent:says})),
+  el('div',{className:'sec'},el('h2',{textContent:'최근 기록'}),L.length?btn('',['모아 보기',ic('chevron-right',18)],()=>{tab='look';draw();scrollTo(0,0)}):null),
+  el('div',{className:'card',style:'padding:10px 16px'},L.length?L.slice(0,12).map(row):el('div',{className:'empty'},el('img',{src:'i/piggy.webp',alt:''}),'받은 돈부터 하나 적어 보세요.'))]}
+
+function write(type,x,pre={}){let amt=x?x.amt:pre.amt||0,kind=x?x.kind:pre.kind||'',md=x?x.mood:'',date=x?x.date:dayKey(),memo=x?x.memo:pre.memo||'';
+  const s=sheet('',(close,box)=>{const wrap=el('div');
+    const one=()=>{const big=el('div',{className:'num big'}),nx=btn('cta','다음',two),show=()=>{big.textContent=won(amt);big.classList.toggle('z',!amt);nx.disabled=!amt},put=v=>{amt=Math.min(99999999,v);Snd.tap();show()};
+      wrap.replaceChildren(el('h2',{textContent:x?'기록 고치기':'얼마인가요?'}),el('div',{className:'seg'},[['in','받았어요'],['out','썼어요']].map(([k,t])=>btn('',t,()=>{if(type!==k){type=k;kind='';md=''}one()},{ariaPressed:String(type===k)}))),big,el('div',{className:'q'},[100,500,1000,5000].map(v=>btn('press','+'+v.toLocaleString(),()=>put(amt+v)))),el('div',{className:'kp'},[1,2,3,4,5,6,7,8,9,'00',0,'x'].map(k=>k==='x'?btn('',el('span',{style:'display:grid;place-items:center'},ic('chevron-left',28)),()=>put(Math.floor(amt/10)),{ariaLabel:'한 글자 지우기'}):btn('',String(k),()=>put(k==='00'?amt*100:amt*10+k)))),nx,
+        x?btn('cta gray',[ic('trash-2'),'기록 지우기'],()=>ask('이 기록을 지울까요?','남은 돈도 다시 계산해요.','지우기',()=>{const T=W().tx;T.splice(T.indexOf(x),1);st.save();close();draw()}),{style:'margin-top:10px'}):'');show()};
+    const two=()=>{const K=type==='in'?IN:OUT,err=el('p',{className:'err'}),g=el('div',{className:'icg'}),m=el('div',{className:'md'}),inp=el('input',{value:memo,maxLength:18,placeholder:type==='in'?'예) 이번 달 용돈':'예) 붕어빵'}),d=el('input',{type:'date',value:date,max:dayKey()});
+      const dg=()=>g.replaceChildren(...Object.keys(K).map(k=>btn('',[pic(k),K[k]],()=>{kind=k;Snd.tap();dg()},{ariaPressed:String(kind===k)}))),dm=()=>m.replaceChildren(...Object.keys(MOOD).map(k=>btn('press',[el('span',{ariaHidden:'true',style:'display:grid'},mood(k,44)),MOOD[k][0]],()=>{md=md===k?'':k;Snd.tap();dm()},{ariaPressed:String(md===k)})));dg();dm();
+      wrap.replaceChildren(btn('row press',[ic('chevron-left',24),el('h2',{textContent:`${won(amt)} ${type==='in'?'받았어요':'썼어요'}`,style:'margin:0'})],()=>{memo=inp.value;date=d.value;one()},{style:'gap:4px;min-height:44px;margin-left:-6px'}),el('label',{className:'f'},type==='in'?'어떻게 받았나요?':'어디에 썼나요?'),g,type==='out'?el('label',{className:'f'},'사고 나서 기분이 어땠나요?'):'',type==='out'?m:'',el('label',{className:'f'},'한 줄로 적어요'),inp,el('label',{className:'f'},'날짜'),d,err,
+        btn('cta','적어 두기',()=>{if(!kind)return err.textContent='그림을 하나 골라 주세요.';const v={type,amt,kind,memo:inp.value.trim(),date:d.value||dayKey(),mood:type==='out'?md:''},T=W().tx;x?Object.assign(x,v):T.push({id:Date.now(),...v});pre.done&&pre.done();st.save();close();Snd.coin();buzz();draw()}));box.parentNode.scrollTop=0};
+    one();return wrap})}
+function goal(){const g=W().goal;let icon=g.icon;sheet('무엇을 위해 모으나요?',close=>{const n=el('input',{value:g.name,maxLength:12}),a=el('input',{value:g.amt.toLocaleString(),inputMode:'numeric',oninput:e=>{const v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v?(+v).toLocaleString():''}}),r=el('div',{className:'icg'}),err=el('p',{className:'err'}),d=()=>r.replaceChildren(...Object.keys(OUT).map(k=>btn('',[pic(k),OUT[k]],()=>{icon=k;d()},{ariaPressed:String(icon===k)})));d();
+  return[el('label',{className:'f'},'목표 이름'),n,el('label',{className:'f'},'필요한 돈(원)'),a,el('label',{className:'f'},'그림'),r,err,btn('cta','목표 정하기',()=>{const v=+a.value.replace(/\D/g,'');if(!n.value.trim()||!v)return err.textContent=v?'목표 이름을 적어 주세요.':'금액은 0보다 큰 숫자로 적어 주세요.';W().goal={name:n.value.trim(),amt:v,icon};st.save();close();draw()})]})}
+
+function wish(top){const w=W(),now=Date.now(),sv=sum(w.saved,'price');
+  return[top('하루 생각하기',btn('ib',ic('plus'),addWish,{ariaLabel:'사고 싶은 물건 적기'})),el('div',{className:'keep'},el('div',{className:'bold',textContent:'기다려서 내가 지킨 돈'}),el('div',{className:'num',textContent:won(sv)}),el('div',{style:'font-weight:650;width:190px',textContent:w.saved.length?`사지 않기로 한 물건 ${w.saved.length}개`:'안 사기로 하면 여기에 쌓여요'}),el('img',{src:'i/piggy.webp',alt:''})),
+  ...w.wish.slice().sort((a,b)=>a.at-b.at).map(x=>{const left=x.at+DAY-now,h=Math.floor(left/36e5),m=Math.max(1,Math.ceil(left/6e4)%60);
+    if(left>0)return el('div',{className:'card wish'},el('span',{className:'p'},pic(x.icon)),el('div',{className:'sp'},el('b',{textContent:x.name}),el('span',{className:'mut bold',textContent:won(x.price)}),el('div',{className:'small mut',style:'margin-top:3px',textContent:'천천히 생각하는 중이에요'})),ring(1-left/DAY,74,8,'#0a8f4d','#e4efe8',el('span',{style:'text-align:center;font-weight:800;font-size:14.5px;line-height:1.15;letter-spacing:-.05em',innerHTML:h?`${h}시간<br>뒤`:`${m}분<br>뒤`}))) ;
+    return el('div',{className:'card',style:'box-shadow:0 0 0 3px var(--main),var(--sh)'},el('div',{className:'wish'},el('span',{className:'p'},pic(x.icon)),el('div',{className:'sp'},el('span',{className:'tag',style:'--c:#0a8f4d;margin-bottom:5px',textContent:'하루가 지났어요'}),el('b',{textContent:x.name}),el('span',{className:'mut bold',textContent:won(x.price)}))),el('p',{style:'font-weight:800;font-size:19px;letter-spacing:-.03em;margin:16px 0 12px;text-align:center',textContent:'아직도 사고 싶나요?'}),el('div',{className:'two'},btn('cta gray','살래요',()=>write('out',null,{amt:x.price,kind:x.icon,memo:x.name,done:()=>w.wish.splice(w.wish.indexOf(x),1)})),btn('cta','안 살래요',()=>{w.wish.splice(w.wish.indexOf(x),1);w.saved.push({name:x.name,price:x.price,icon:x.icon});st.save();draw();Snd.good();confetti(70)})))}),
+  !w.wish.length?el('div',{className:'card empty'},el('img',{src:'i/toy.webp',alt:''}),el('h2',{textContent:'사고 싶은 것이 생겼나요?'}),el('p',{textContent:'적어 두면 하루 뒤에 다시 물어볼게요.',style:'margin-top:5px'})):null,
+  btn('cta soft',[ic('plus'),'사고 싶은 물건 적기'],addWish),
+  w.saved.length?el('div',{className:'sec'},el('h2',{textContent:'안 사기로 한 물건'})):null,w.saved.length?el('div',{className:'card',style:'padding:10px 16px'},w.saved.slice().reverse().map(x=>el('div',{className:'tx'},el('span',{className:'p'},pic(x.icon)),el('b',{className:'sp',textContent:x.name}),el('span',{className:'num in',textContent:'+'+x.price.toLocaleString()})))):null]}
+function addWish(){let icon='toy';sheet('무엇을 사고 싶나요?',close=>{const n=el('input',{maxLength:14,placeholder:'예) 공룡 열쇠고리'}),a=el('input',{inputMode:'numeric',placeholder:'예) 4,500',oninput:e=>{const v=e.target.value.replace(/\D/g,'').slice(0,8);e.target.value=v?(+v).toLocaleString():''}}),r=el('div',{className:'icg'}),err=el('p',{className:'err'}),d=()=>r.replaceChildren(...Object.keys(OUT).map(k=>btn('',[pic(k),OUT[k]],()=>{icon=k;d()},{ariaPressed:String(icon===k)})));d();
+  return[el('label',{className:'f'},'물건 이름'),n,el('label',{className:'f'},'가격(원)'),a,el('label',{className:'f'},'종류'),r,err,btn('cta','하루 생각해 보기',()=>{const v=+a.value.replace(/\D/g,'');if(!n.value.trim()||!v)return err.textContent=n.value.trim()?'가격은 0보다 큰 숫자로 적어 주세요.':'물건 이름을 적어 주세요.';W().wish.push({id:Date.now(),name:n.value.trim(),price:v,icon,at:Date.now()});st.save();close();tab='wish';draw();Snd.soft()})]},{sub:'지금 바로 사지 않고, 24시간 뒤에 다시 물어봐요.'})}
+
+function look(top){const w=W(),mv=n=>{const[y,m]=mon.split('-').map(Number),t=new Date(y,m-1+n,1);mon=dayKey(t).slice(0,7);draw()},M=w.tx.filter(x=>x.date.startsWith(mon)),O=M.filter(x=>x.type==='out'),k={};O.forEach(x=>k[x.kind]=(k[x.kind]||0)+x.amt);const B=Object.entries(k).sort((a,b)=>b[1]-a[1]),mx=B.length?B[0][1]:1,F=Object.keys(MOOD).map(m=>[m,O.filter(x=>x.mood===m)]).filter(([,L])=>L.length),L=M.slice().sort((a,b)=>a.date<b.date?1:-1);
+  return[top('돌아보기'),el('div',{className:'card'},el('div',{className:'row'},btn('ib',ic('chevron-left'),()=>mv(-1),{ariaLabel:'이전 달 보기'}),el('h2',{className:'sp',style:'text-align:center',textContent:`${+mon.slice(0,4)}년 ${+mon.slice(5)}월`}),btn('ib',ic('chevron-right'),()=>mv(1),{ariaLabel:'다음 달 보기',disabled:mon>=dayKey().slice(0,7),style:mon>=dayKey().slice(0,7)?'opacity:.3':''})),
+    el('div',{className:'two',style:'margin-top:16px;text-align:center'},el('div',{},el('div',{className:'mut bold small',textContent:'받은 돈'}),el('div',{className:'num',style:'font-size:25px;color:var(--main)',textContent:won(sum(M.filter(x=>x.type==='in'),'amt'))})),el('div',{},el('div',{className:'mut bold small',textContent:'쓴 돈'}),el('div',{className:'num',style:'font-size:25px',textContent:won(sum(O,'amt'))})))),
+  F.length?el('div',{className:'card'},el('h2',{textContent:'기분으로 보는 내 소비',style:'margin-bottom:6px'}),F.map(([m,L])=>el('div',{className:'feel'},mood(m,46),el('div',{className:'sp'},el('div',{className:'row bold',style:'justify-content:space-between'},MOOD[m][0],el('span',{className:'num',textContent:won(sum(L,'amt'))})),el('div',{className:'l'},L.map(x=>pic(x.kind))))))):null,
+  B.length?el('div',{className:'card bars'},el('h2',{textContent:'어디에 썼나요?'}),B.map(([c,v])=>el('div',{className:'b'},pic(c),el('div',{},el('div',{className:'t'},NAME[c],el('span',{className:'num',textContent:won(v)})),el('div',{className:'g'},el('i',{style:`width:${v/mx*100}%`})))))):null,
+  el('div',{className:'card',style:'padding:10px 16px'},L.length?L.map(row):el('div',{className:'empty'},el('img',{src:'i/piggy.webp',alt:''}),'이 달에는 기록이 없어요.'))]}
+const bar=starter(st,demo,()=>{tab='home';shown=null;S.cur=kid();W();st.save();draw()},{title:'내 용돈',sub:'쓰기 전에 잠깐 멈추면, 지키고 싶은 것이 보여요.',img:'jar/5.webp',points:[['target','목표까지 유리병이 차올라요'],['hourglass','사고 싶은 것은 하루 생각해요'],['heart','돈을 쓴 뒤의 기분을 남겨요']]});draw();
 </script></body></html>

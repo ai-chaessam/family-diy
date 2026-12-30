@@ -1,31 +1,32 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>우리 가족 DIY 앱</title><meta name="description" content="가족이 함께 만들고 함께 자라는 여섯 가지 앱">
-<meta property="og:title" content="우리 가족 DIY 앱"><meta property="og:description" content="가족이 함께 만들고 함께 자라는 여섯 가지 앱"><meta property="og:image" content="https://family-diy.chaessam.com/img/og.png"><meta property="og:type" content="website">
-<meta name="theme-color" content="#fff7ea"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="app.css">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>우리 가족 DIY 앱</title><meta name="description" content="집안일, 용돈, 약속, 운동, 양치, 정리정돈을 가족이 함께하는 여섯 가지 앱">
+<meta property="og:title" content="우리 가족 DIY 앱"><meta property="og:description" content="집안일, 용돈, 약속, 운동, 양치, 정리정돈을 가족이 함께하는 여섯 가지 앱"><meta property="og:image" content="https://family-diy.chaessam.com/img/og.png?2"><meta property="og:type" content="website">
+<meta name="theme-color" content="#ffd8b5"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="ui/ui.css">
 <style>
-header{text-align:center}header img{width:260px}header h1{font-size:30px}#visit{font-size:15px;min-height:1.5em}
-.apps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.apps a{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 10px 12px;text-align:center;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px}.apps img{height:92px;max-width:100%;object-fit:contain;display:block;margin:0 auto 8px}.apps small{display:block;font-size:14px;font-weight:500;color:var(--soft);line-height:1.4}
-.tools{display:grid;gap:10px}.tools button{width:100%}footer{text-align:center;margin-top:26px}footer a{color:var(--ink);font-weight:700;text-decoration:none;display:block;margin-bottom:8px}footer .p{font-size:13px;font-weight:400;text-decoration:underline;color:var(--soft)}#qr svg{width:min(260px,100%);height:auto;display:block;margin:10px auto;background:#fff;border-radius:16px}
-</style></head><body><main>
-<header><img src="img/family.png" alt=""><h1>우리 가족 DIY 앱</h1><div id="visit"></div><p>책에서 만든 여섯 가지 앱을 먼저 만나 보세요.</p></header>
-<nav class="apps" id="apps"></nav>
-<div class="tools"><button class="go" id="invite">친구 초대하기</button><a class="btn" href="/prompts.html" style="width:100%">책 속 프롬프트 복사하기</a><button id="qrb">QR 코드 보기</button><button id="inst">앱 설치하기</button></div>
-<footer><a href="https://chaessam.com">채쌤 스튜디오로 가기 →</a><a class="p" href="/privacy.html">개인정보처리방침</a></footer>
-</main>
-<dialog id="qr"><h2>휴대폰으로 찍어 주세요</h2><div id="qs"></div><p id="qa" style="text-align:center"></p><button class="go" id="copy">주소 복사하기</button><button id="qx" style="width:100%;margin-top:10px">창 닫기</button></dialog>
-<dialog id="how"><h2>앱 설치하기</h2><p id="ht" style="white-space:pre-line;color:var(--ink)"></p><button class="go" id="hx">창 닫기</button></dialog>
-<script src="app.js"></script><script src="qrcode.js"></script>
+:root{--main:#f0502f;--tint:#ffe9e2;--bg:#fff8f2}.mini,.cta.soft,.tool span{color:#c93a1c}.cta{background:#e2431f}.app{padding-bottom:calc(env(safe-area-inset-bottom) + 34px)}
+.sky{margin:calc(-14px - env(safe-area-inset-top)) -18px 16px;padding:calc(env(safe-area-inset-top) + 26px) 20px 0;background:linear-gradient(180deg,#ffc89b,#ffe3c8 60%,var(--bg));text-align:center;position:relative}.sky h1{font-size:36px;letter-spacing:-.055em}.sky .v{font-weight:650;font-size:14.5px;color:#7a4526;min-height:1.5em;margin-top:5px}
+.crew{display:flex;justify-content:center;align-items:flex-end;margin:12px -8px 0;height:138px;overflow:hidden}.crew button{margin:0 -11px;transition:transform .3s var(--ease)}.crew button:active{transform:translateY(-10px)}.crew img{width:118px;height:118px;object-fit:contain;object-position:50% 100%}.crew.n5 img{width:98px;height:98px}.crew.n7 img{width:72px;height:72px}
+.hi{background:var(--card);border-radius:26px;box-shadow:var(--sh);padding:15px 18px;display:flex;align-items:center;gap:12px;text-align:left;position:relative;font-weight:700;font-size:17px;line-height:1.35}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:12px}.apps a{position:relative;border-radius:30px;padding:17px 16px 0;height:206px;color:var(--ink);text-decoration:none;overflow:hidden;background:var(--g);box-shadow:var(--sh);transition:transform .15s}.apps a:active{transform:scale(.97)}.apps b{display:block;font-size:20.5px;font-weight:800;letter-spacing:-.05em;line-height:1.2}.apps small{display:block;font-size:14.5px;font-weight:650;color:rgba(20,24,40,.72);margin-top:4px;letter-spacing:-.04em}.apps img{position:absolute;right:-4px;bottom:-8px;width:126px;height:126px;object-fit:contain;filter:drop-shadow(0 9px 9px rgba(40,20,10,.16))}
+.book{display:flex;align-items:center;gap:14px;background:var(--ink);color:#fff;border-radius:28px;padding:16px 18px 16px 14px;margin-top:14px;text-decoration:none}.book img{width:62px;height:62px;object-fit:contain}.book b{font-size:18px;font-weight:800;letter-spacing:-.04em;display:block}.book small{color:#c5c9d3;font-weight:600;font-size:14px}
+</style></head><body><div class="app" id="app"></div>
+<script src="ui/icons.js"></script><script src="ui/ui.js"></script><script src="qrcode.js"></script><script src="ui/home.js"></script>
 <script>
-[['ladder','ladder','집안일 사다리타기','공평하게 나눠요'],['allowance','pause','용돈 기입장','쓰기 전에 멈춰요'],['calendar','sorry','가족 공유 캘린더','약속을 함께 지켜요'],['exercise','hiker','운동 챌린지','쉬었다가 또 가요'],['brushing','brush','양치질 타이머','스스로 닦아요'],['tidy','chest','정리정돈 모험','작게 시작해요']].forEach(([d,i,n,t])=>$('apps').append(el('a',{href:d+'/'},el('img',{src:`img/${i}.png`,alt:''}),n,el('small',{textContent:t}))));
-fetch('/api/visit',{method:'POST'}).then(r=>r.ok?r.json():0).then(v=>{if(v)$('visit').textContent=`오늘의 입장 ${v.today.toLocaleString()} · 누적 입장 ${v.total.toLocaleString()}`}).catch(()=>{});
-const URL_=location.origin+'/';
-async function copy(t,b){try{await navigator.clipboard.writeText(t)}catch(e){const a=el('textarea',{value:t});(document.querySelector('dialog[open]')||document.body).append(a);a.select();document.execCommand('copy');a.remove()}const o=b.textContent;b.textContent='복사했어요. 붙여 넣어 보내세요';setTimeout(()=>b.textContent=o,2200)}
-$('invite').onclick=async()=>{const m={title:'우리 가족 DIY 앱',text:'가족이 함께 쓰는 여섯 가지 앱이에요. 같이 해 봐요!',url:URL_};if(navigator.share){try{await navigator.share(m);return}catch(e){if(e.name==='AbortError')return}}copy(m.text+'\n'+m.url,$('invite'))};
-$('qrb').onclick=()=>{const q=qrcode(0,'M');q.addData(URL_);q.make();$('qs').innerHTML=q.createSvgTag({cellSize:8,margin:24,scalable:true});$('qa').textContent=URL_.replace(/^https?:\/\/|\/$/g,'');$('qr').showModal()};$('copy').onclick=()=>copy(URL_,$('copy'));$('qx').onclick=()=>$('qr').close();$('hx').onclick=()=>$('how').close();
-let ask=null;const inApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
-if(inApp())$('inst').hidden=true;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});addEventListener('appinstalled',()=>$('inst').hidden=true);
-$('inst').onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();return}const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1);
-$('ht').textContent=/KAKAOTALK/i.test(u)?'카카오톡 안에서는 설치할 수 없어요.\n화면 아래나 위의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.':ios?'1. 사파리에서 이 주소를 열어요.\n2. 공유 버튼을 눌러요.\n3. ‘홈 화면에 추가’를 눌러요.':/SamsungBrowser/.test(u)?'1. 아래쪽 메뉴 버튼을 눌러요.\n2. ‘현재 페이지 추가’를 눌러요.\n3. ‘홈 화면’을 골라요.':/Android/.test(u)?'1. 크롬 오른쪽 위의 점 세 개를 눌러요.\n2. ‘홈 화면에 추가’를 눌러요.':'크롬이나 엣지 주소창 오른쪽의 설치 버튼을 눌러 주세요.\n버튼이 없으면 메뉴에서 ‘앱 설치’를 찾아보세요.';$('how').showModal()};
-if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+const v=el('div',{className:'v'});
+/* 앱마다 이 기기에 적어 둔 오늘 기록을 읽어, 한 줄로 알려 줘요 */
+function state(k){const t=dayKey(),kst=new Date(Date.now()+9*36e5).toISOString().slice(0,10);try{
+  if(k==='ladder'){const d=peek('ladder-v2'),J=d&&d.day===t?d.jobs.filter(j=>j.c!=='rest'):[];return J.length?`오늘 ${J.filter(j=>j.done).length}/${J.length} 해냈어요`:'공평하게 나눠요'}
+  if(k==='allowance'){const d=peek('allowance-v2'),w=d&&d.w[d.cur];if(!w||!w.tx.length)return'쓰기 전에 생각해요';const s=w.tx.reduce((s,x)=>s+(x.type==='in'?x.amt:-x.amt),0);return`목표까지 ${Math.max(0,Math.min(100,Math.floor(s/w.goal.amt*100)))}% 모았어요`}
+  if(k==='calendar'){const d=peek('calendar-demo-v2'),n=d?d.events.filter(e=>e.date===kst).length:0;return n?`오늘 약속 ${n}개`:'약속을 함께 봐요'}
+  if(k==='exercise'){const d=peek('exercise-v2'),n=d?Object.values(d.p).filter(p=>p.log[t]==='d').length:0;return n?`오늘 ${n}명 움직였어요`:'쉬었다가 또 가요'}
+  if(k==='brushing'){const d=peek('brushing-v1'),n=d&&d.log?Object.values(d.log).filter(l=>l[t]).length:0;return n?`오늘 ${n}명 반짝반짝`:'구석구석 2분'}
+  const d=peek('tidy-v1');return d&&d.gems?`보물 ${d.gems}개 모았어요`:'괴물과 친구 해요'}catch(e){return''}}
+const APPS=[['ladder','오늘의 집안일','ladder/i/dish.webp','#dcd7ff,#f0eeff'],['allowance','내 용돈','allowance/jar/5.webp','#bdeed0,#e6faec'],['calendar','가족 캘린더','calendar/i/cake.webp','#ffd0c6,#ffece6'],['exercise','오늘도 한 걸음','exercise/i/hike.webp','#ffd9b0,#fff0de'],['brushing','반짝 2분 양치','brushing/i/hero.webp','#b5e8fb,#e2f7fe'],['tidy','정리정돈 모험','tidy/i/f0.webp','#ffe59a,#fff6d6']];
+const h=new Date().getHours(),HI=h<5?['moon','늦은 밤이에요. 오늘은 푹 쉬어요.']:h<11?['sun','좋은 아침이에요. 오늘 약속부터 볼까요?']:h<17?['sparkles','오늘은 어떤 일을 함께할까요?']:h<21?['heart','오늘도 수고했어요. 5분만 함께 정리해 볼까요?']:['moon','자기 전에 반짝 2분, 양치할 시간이에요.'];
+function draw(){const F=fam(),n=F.length;$('app').replaceChildren(el('header',{className:'sky'},el('h1',{textContent:'우리 가족 DIY 앱'}),v,el('div',{className:'crew'+(n>6?' n7':n>4?' n5':'')},F.map(p=>btn('',el('img',{src:`ui/face/${FACES[p.face]?p.face:'cat'}.webp`,alt:''}),()=>familySheet(draw),{ariaLabel:`${p.name}. 우리 가족 고치기`}))),el('div',{className:'hi'},el('span',{style:'width:42px;height:42px;border-radius:15px;background:var(--tint);color:#c93a1c;display:grid;place-items:center;flex:none'},ic(HI[0])),el('span',{className:'sp',textContent:HI[1]}),btn('mini',[ic('users',18),'가족'],()=>familySheet(draw),{ariaLabel:'우리 가족 고치기'}))),
+  el('nav',{className:'apps',ariaLabel:'여섯 가지 앱'},APPS.map(([k,t,i,g])=>el('a',{href:k+'/',style:`--g:linear-gradient(160deg,${g})`},el('b',{textContent:t}),el('small',{textContent:state(k)}),el('img',{src:i,alt:''})))),
+  el('a',{className:'book',href:'/prompts.html'},el('img',{src:'allowance/i/book.webp',alt:''}),el('span',{className:'sp'},el('b',{textContent:'나도 만들어 보기'}),el('small',{textContent:'책 속 프롬프트를 복사할 수 있어요'})),ic('chevron-right')),
+  homeTools({title:'우리 가족 DIY 앱',text:'가족이 함께 쓰는 여섯 가지 앱이에요. 같이 해 봐요!',label:'친구 초대하기'}),foot())}
+draw();visits(v);addEventListener('pageshow',e=>e.persisted&&draw());
 </script></body></html>

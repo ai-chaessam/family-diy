@@ -1,165 +1,98 @@
 <!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>집안일 사다리타기</title><meta property="og:title" content="집안일 사다리타기"><meta property="og:description" content="사정을 듣고 공평하게 나누는 우리 가족 집안일"><meta property="og:image" content="https://family-diy.chaessam.com/img/og.png"><meta property="og:type" content="website">
-<link rel="stylesheet" href="../app.css">
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>오늘의 집안일 · 사다리타기</title><meta name="description" content="어려운 일은 빼고 공평하게, 우리 집 집안일 사다리타기"><meta name="theme-color" content="#f3f2fa">
+<link rel="icon" href="../img/icon-192.png"><link rel="manifest" href="../manifest.webmanifest"><link rel="stylesheet" href="../ui/ui.css">
 <style>
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.chip{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 4px 4px 12px;font-weight:700}.chip button{min-height:36px;padding:2px 10px;font-size:14px;border-radius:10px}.dot{width:12px;height:12px;border-radius:50%;flex:none}form{display:flex;gap:8px}form button{flex:none}.hard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;margin-bottom:8px}.hard b{display:flex;align-items:center;gap:8px;margin-bottom:6px}.hard div{display:grid;grid-template-columns:1fr 1fr;gap:6px}.hard button{font-size:15px;min-height:42px;padding:4px 8px;font-weight:600}.hard button[aria-pressed=true]{background:#5b4a3f;color:#fff}.go:disabled{background:#cbbcae;opacity:1}.board{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 6px}svg{display:block;width:100%;height:auto}.why{font-size:15px;margin:12px 4px 0}.say{font-size:19px;font-weight:800;color:var(--ink);text-align:center;min-height:1.6em;margin:10px 0 0}.res{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;margin-bottom:10px}.res span{flex:1}.res strong{display:block;font-size:19px}.res small{color:var(--soft);font-size:15px}.res button[aria-pressed=true]{background:var(--ok);color:#fff}.cheer{background:var(--okbg);border-radius:16px;padding:16px;text-align:center;font-size:20px;font-weight:800;color:#1f5c38;margin:12px 0}
-</style>
-</head>
-<body>
-<main>
-<section id="s1">
-  <h1>집안일 사다리타기</h1>
-  <p>오늘의 집안일을 사다리로 나누어 보세요.</p>
-  <h2>누가 함께하나요?</h2>
-  <div class="chips" id="people"></div>
-  <form id="addP"><input id="inP" maxlength="6" placeholder="별명" aria-label="별명"><button>가족 추가하기</button></form>
-  <h2>어떤 집안일이 있나요?</h2>
-  <div class="chips" id="chores"></div>
-  <form id="addC"><input id="inC" maxlength="8" placeholder="집안일" aria-label="집안일"><button>집안일 추가하기</button></form>
-  <h2>오늘은 어려워요</h2>
-  <p>하기 어려운 집안일을 누르면 사다리에서 빼 드려요.</p>
-  <div id="hard"></div>
-  <div class="msg" id="msg" role="status"></div>
-  <button class="go" id="start">사다리 만들기</button>
-</section>
-<section id="s2" hidden>
-  <h1>내 이름을 눌러 보세요</h1>
-  <p>길을 따라가면 오늘의 집안일이 나와요.</p>
-  <div class="board"><svg id="svg" viewBox="0 0 360 440" role="group" aria-label="사다리"></svg></div>
-  <div class="say" id="say" role="status"></div>
-  <p class="why" id="why"></p>
-  <button class="go" id="toRes">결과 모두 보기</button>
-  <div class="two"><button id="again">다시 타기</button><button id="back1">처음으로 가기</button></div>
-</section>
-<section id="s3" hidden>
-  <h1>오늘의 집안일</h1>
-  <p>맡은 일을 마치면 ‘다 했어요’를 눌러 주세요.</p>
-  <div id="res"></div>
-  <h2 id="pct"></h2>
-  <div class="bar"><i id="fill"></i></div>
-  <div class="cheer" id="cheer" role="status" hidden></div>
-  <label for="inM">모두 마치면 나올 응원 문구</label>
-  <input id="inM" maxlength="30" style="width:100%">
-  <div class="two"><button id="back2">사다리 다시 보기</button><button id="back3">처음으로 가기</button></div>
-</section>
-<a class="home" href="../">다른 앱 보기</a></main>
+:root{--main:#5b45ff;--tint:#ece9ff;--bg:#f3f2fa}
+.who{display:flex;justify-content:space-around;flex-wrap:wrap;gap:12px 4px;margin:16px -8px 4px}.who .fp{position:relative}.who .no{position:absolute;top:-4px;right:-4px;background:#ff5a3c;color:#fff;border-radius:12px;font-size:12px;font-weight:800;min-width:24px;height:24px;display:grid;place-items:center;border:2.5px solid #fff}
+.count{font-size:15px;font-weight:750;color:var(--main);background:var(--tint);border-radius:12px;padding:5px 11px}
+.dock{position:sticky;bottom:calc(env(safe-area-inset-bottom) + 98px);z-index:15;margin-top:18px}.dock .cta{box-shadow:0 16px 30px -10px rgba(91,69,255,.6)}
+/* 사다리 무대 */
+#play{position:fixed;inset:0;z-index:40;background:radial-gradient(120% 60% at 50% 0,#4a3ed8 0,#2a2590 45%,#17164f 100%);color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 0 calc(env(safe-area-inset-bottom) + 18px)}
+#play .in{width:100%;max-width:460px;margin:0 auto;flex:1;display:flex;flex-direction:column;min-height:0;padding:0 14px}#play .top{margin-bottom:6px}#play h1{font-size:23px}
+.stage{flex:1;position:relative;min-height:0}.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.st{position:absolute;translate:-50% 0;display:flex;flex-direction:column;align-items:center;gap:5px;font-weight:750;font-size:15px;color:#fff;transition:opacity .3s}.st .face{box-shadow:0 0 0 3px #fff,0 8px 20px rgba(0,0,0,.35)}.st:disabled{cursor:default}.st.gone .face{filter:saturate(.3) brightness(.7)}
+.runner{position:absolute;left:0;top:0;pointer-events:none;z-index:3}.runner .face{box-shadow:0 0 0 3px var(--c),0 0 26px 4px var(--c)}
+.goal{position:absolute;translate:-50% 0;background:#fff;color:var(--ink);border-radius:20px;text-align:center;font-weight:750;padding:7px 2px 9px;line-height:1.2;transition:box-shadow .3s,transform .4s var(--ease)}.goal img{margin:0 auto 3px;object-fit:contain}.goal.hit{box-shadow:0 0 0 4px var(--c),0 0 34px 2px var(--c);transform:translateY(-6px)}
+.why{background:rgba(255,255,255,.13);border-radius:18px;padding:11px 15px;font-size:14.5px;font-weight:600;margin:10px 0 12px;display:flex;gap:9px;align-items:center}
+#play .cta{background:#fff;color:#2a2590}
+/* 오늘 할 일 */
+.hero{background:linear-gradient(140deg,#6a55ff,#4730e0);color:#fff;border-radius:28px;padding:20px 22px;display:flex;align-items:center;gap:18px;margin-bottom:14px;box-shadow:0 18px 36px -16px rgba(71,48,224,.7)}.hero h2{font-size:22px;font-weight:800;line-height:1.3}.hero p{opacity:.86;font-weight:600;margin-top:5px;font-size:15px}.hero .num{font-size:25px}
+.job{display:flex;align-items:center;gap:14px;background:var(--card);border-radius:26px;padding:12px 14px 12px 12px;margin-bottom:11px;box-shadow:var(--sh)}.job .pic{width:84px;height:84px;border-radius:21px;background:color-mix(in srgb,var(--c) 13%,#fff);display:grid;place-items:center;flex:none}.job .pic img{width:68px;height:68px;object-fit:contain}.job strong{font-size:19px;font-weight:800;letter-spacing:-.03em;display:block;line-height:1.25}.job .w{display:flex;align-items:center;gap:7px;color:var(--sub);font-weight:700;font-size:15px;margin-top:5px}
+.done{min-height:48px;border-radius:17px;padding:0 15px;font-weight:750;font-size:16px;background:var(--ink);color:#fff;flex:none;display:flex;align-items:center;gap:5px}.job.ok .done{background:#e3f7ec;color:#0c7a45}.job.ok .pic{background:#e3f7ec}.hearts{display:inline-flex;align-items:center;gap:4px;color:#d92f57;font-weight:750;min-height:32px;padding:0 10px;border-radius:12px;background:#ffeaf0}.hearts .i{fill:currentColor}
+/* 모아 보기 */
+.pict{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;align-items:end;margin-top:16px}.pict>div{display:flex;flex-direction:column;align-items:center;gap:3px}.pict .col{min-height:190px;width:100%;border-radius:15px;background:#f4f3fb;display:flex;flex-direction:column-reverse;align-items:center;padding:5px 0;gap:2px}.pict img{width:36px;height:36px;object-fit:contain}.pict span{font-weight:700;font-size:14px;color:var(--sub)}.pict .t .col{background:var(--tint)}.pict .t span{color:var(--main)}
+</style></head><body><div class="app" id="app"></div><div id="play" hidden></div>
+<script src="../ui/icons.js"></script><script src="../ui/ui.js"></script>
 <script>
-const COLORS=['#c2491d','#2563a8','#7b3fa0','#2f7d4f','#a8650a','#b0305f','#0f7480','#5b5b5b'];
-const KEY='ladder-game-v1',REST='오늘은 쉬기',MAX=8,$=id=>document.getElementById(id);
-const first=()=>({people:['아빠','엄마','누나','민우'],chores:['설거지','식탁 정리','빨래 개기','분리수거'],hard:{},cheer:'오늘도 우리 집이 반짝반짝!',game:null});
-let S=first();
-try{const v=JSON.parse(localStorage.getItem(KEY));if(v&&Array.isArray(v.people)&&Array.isArray(v.chores))S=Object.assign(first(),v)}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const REST={id:'rest',name:'오늘은 쉬기',icon:'rest'},ICON=['dish','laundry','fold','vacuum','mop','recycle','plant','table','shoes','pet','bath','bed'];
+const NAMES=['설거지','빨래하기','빨래 개기','청소기 밀기','걸레질하기','분리수거','화분 물 주기','식탁 정리','신발 정리','밥 챙기기','욕실 청소','이불 정리'];
+const st=store('ladder-v2',()=>({out:[],picks:['dish','fold','recycle','table'],chores:ICON.map((i,k)=>({id:i,name:NAMES[k],icon:i})),hard:{},last:{},avoid:true,cheer:'오늘도 우리 집이 반짝반짝!',day:'',jobs:[],log:{}})),S=st.d;
+const demo=()=>{const t=dayKey(),log={};[[6,['dish','vacuum','plant']],[5,['dish','fold','recycle','table']],[4,['dish','vacuum','table']],[3,['laundry','plant','dish','shoes','table']],[2,['dish','fold','bath','table']],[1,['recycle','dish','bed','vacuum']]].forEach(([d,a])=>log[dayAdd(t,-d)]=a);
+  return{hard:{4:['dish'],1:['recycle']},day:t,jobs:[{p:1,c:'fold',done:true,h:2},{p:2,c:'dish',done:true,h:1},{p:3,c:'recycle',done:false,h:0},{p:4,c:'table',done:true,h:1}],log}};
+const people=()=>fam().filter(p=>!S.out.includes(p.id)),chore=id=>id==='rest'?REST:S.chores.find(c=>c.id===id)||{id,name:'집안일',icon:'dish'};
+const pic=(c,s)=>el('img',{src:`i/${c.icon}.webp`,alt:'',style:s?`width:${s}px;height:${s}px`:''});
 const isHard=(p,c)=>(S.hard[p]||[]).includes(c);
-/* 받침이 있으면 앞말, 없으면 뒷말을 붙여요 */
-const josa=(w,x,y)=>{const c=w.charCodeAt(w.length-1)-0xac00;return w+(c>=0&&c<11172?(c%28?x:y):y)};
-const el=(t,o={},...k)=>{const e=document.createElement(t);Object.assign(e,o);e.append(...k);return e};
+let tab='ladder';
 
-/* 어려운 일을 뺀 조합 안에서만 고르기. pick[i] = i번째 사람이 맡을 집안일 번호 */
-function choose(people,chores,hard){
-  const n=people.length,pick=Array(n).fill(-1),used=new Set();
-  const ok=people.map(p=>shuffle(chores.map((_,i)=>i)).filter(i=>!(hard[p]||[]).includes(chores[i])));
-  const order=shuffle(people.map((_,i)=>i)).sort((a,b)=>ok[a].length-ok[b].length);
-  const go=k=>{if(k===n)return true;const p=order[k];
-    for(const c of ok[p])if(!used.has(c)){used.add(c);pick[p]=c;if(go(k+1))return true;used.delete(c)}
-    pick[p]=-1;return false};
-  return go(0)?pick:null;
-}
-/* 고른 결과에 정확히 도착하는 가로줄 만들기 */
-function rungsFor(pick){
-  const n=pick.length,a=pick.slice(),r=[],put=j=>{[a[j],a[j+1]]=[a[j+1],a[j]];r[r.length-1]===j&&n>2?r.pop():r.push(j)};
-  /* 먼저 아무 데나 줄을 놓아 길을 섞고, 그다음 모두 제자리에 도착하도록 줄을 이어 놓아요 */
-  for(let k=0;k<(n>5?3:n*2-2);k++)put(Math.floor(Math.random()*(n-1)));
-  for(let i=0;i<n;i++)for(let j=0;j<n-1;j++)if(a[j]>a[j+1])put(j);
-  return r;
-}
-/* 실제로 사다리를 따라 내려가 도착한 곳. 결과 화면도 이 값만 써요 */
+/* 어려운 일을 뺀 조합 안에서만 골라요. pick[i] = i번째 사람이 맡을 집안일 번호 */
+function choose(ps,cs,strict){const n=ps.length,pick=Array(n).fill(-1),used=new Set();
+  const ok=ps.map(p=>shuffle(cs.map((_,i)=>i)).filter(i=>!isHard(p.id,cs[i])&&!(strict&&cs[i]!=='rest'&&(S.last[p.id]||[]).includes(cs[i])))),order=shuffle(ps.map((_,i)=>i)).sort((a,b)=>ok[a].length-ok[b].length);
+  const go=k=>{if(k===n)return true;const p=order[k];for(const c of ok[p])if(!used.has(c)){used.add(c);pick[p]=c;if(go(k+1))return true;used.delete(c)}pick[p]=-1;return false};return go(0)?pick:null}
+/* 고른 결과에 정확히 도착하는 가로줄을 놓아요 */
+function rungsFor(pick){const n=pick.length,a=pick.slice(),r=[],put=j=>{[a[j],a[j+1]]=[a[j+1],a[j]];r[r.length-1]===j&&n>2?r.pop():r.push(j)};for(let k=0;k<(n>5?3:n*2-2);k++)put(Math.floor(Math.random()*(n-1)));for(let i=0;i<n;i++)for(let j=0;j<n-1;j++)if(a[j]>a[j+1])put(j);return r}
+/* 실제로 사다리를 따라 내려가 도착한 곳. 결과는 늘 이 값만 써요 */
 function walk(rungs,s){let c=s;const path=[];rungs.forEach((x,y)=>{if(x===c){path.push([y,c,c+1]);c++}else if(x+1===c){path.push([y,c,c-1]);c--}});return{end:c,path}}
 
-function show(n){[1,2,3].forEach(i=>$('s'+i).hidden=i!==n);window.scrollTo(0,0)}
-function draw1(){
-  const list=(box,arr,del,color)=>{box.replaceChildren(...arr.map((t,i)=>{
-    const c=el('span',{className:'chip'});
-    if(color){const d=el('i',{className:'dot'});d.style.background=COLORS[i];c.append(d)}
-    const b=el('button',{type:'button',textContent:'빼기',onclick:()=>del(i)});b.setAttribute('aria-label',t+' 빼기');c.append(t,b);return c}))};
-  list($('people'),S.people,i=>{delete S.hard[S.people[i]];S.people.splice(i,1);S.game=null;save();draw1()},true);
-  list($('chores'),S.chores,i=>{const c=S.chores[i];S.chores.splice(i,1);for(const p in S.hard)S.hard[p]=S.hard[p].filter(x=>x!==c);S.game=null;save();draw1()});
-  $('hard').replaceChildren(...S.people.map((p,i)=>{
-    const d=el('i',{className:'dot'});d.style.background=COLORS[i];
-    return el('div',{className:'hard'},el('b',{},d,p),el('div',{},...S.chores.filter(c=>c!==REST).map(c=>{
-      const b=el('button',{type:'button',textContent:c,onclick:()=>{const h=S.hard[p]||(S.hard[p]=[]);isHard(p,c)?h.splice(h.indexOf(c),1):h.push(c);S.game=null;save();draw1()}});
-      b.setAttribute('aria-pressed',isHard(p,c));return b})))}));
-  const n=S.people.length,m=S.chores.length;let t='';
-  if(n<2)t='가족을 두 명 이상 적어 주세요.';
-  else if(m<n)t=`집안일이 ${n-m}개 모자라요. 더 적거나 ‘${REST}’를 넣어 주세요.`;
-  else if(m>n)t=`집안일이 ${m-n}개 많아요. 작은 일을 하나로 묶거나 빼 주세요.`;
-  $('msg').textContent=t;$('start').disabled=!!t;
-}
-function add(input,arr,max){
-  const t=input.value.trim();if(!t){$('msg').textContent='빈칸이에요. 글자를 적어 주세요.';return}
-  if(arr.includes(t)){$('msg').textContent=`${josa(t,'은','는')} 이미 있어요. 다르게 적어 주세요.`;return}
-  if(arr.length>=max){$('msg').textContent=`${max}개까지 적을 수 있어요.`;return}
-  arr.push(t);input.value='';S.game=null;save();draw1()}
-$('addP').onsubmit=e=>{e.preventDefault();add($('inP'),S.people,MAX)};
-$('addC').onsubmit=e=>{e.preventDefault();add($('inC'),S.chores,MAX)};
+const hardLine=()=>people().map(p=>{const h=(S.hard[p.id]||[]).filter(c=>S.picks.includes(c)).map(c=>chore(c).name);return h.length?`${josa(p.name,'은','는')} ${h.map(x=>`‘${x}’`).join(', ')}`:0}).filter(Boolean).join(' · ');
+function draw(){const t=dayKey();if(S.day!==t){S.day=t;S.jobs=[];st.save()}
+  const top=(h,b)=>el('div',{className:'top'},homeBtn(),el('div',{className:'sp'},el('small',{textContent:nice(t)}),el('h1',{textContent:h})),b);
+  $('app').replaceChildren(...[bar(),...({ladder:setup,jobs:board,log:week})[tab](top),tabs([['ladder','shuffle','사다리'],['jobs','list-checks','오늘 할 일'],['log','calendar-days','모아 보기']],tab,k=>{tab=k;draw();scrollTo(0,0)})].filter(Boolean))}
 
-function make(){
-  const pick=choose(S.people,S.chores,S.hard);
-  if(!pick){
-    const all=S.people.find(p=>S.chores.every(c=>isHard(p,c))),none=S.chores.find(c=>S.people.every(p=>isHard(p,c)));
-    show(1);$('msg').textContent=all?`${josa(all,'이','가')} 할 수 있는 일이 없어요. 하나만 다시 골라 주세요.`:none?`${josa(none,'을','를')} 할 수 있는 사람이 없어요. 함께 할 방법을 이야기해 보세요.`:'이 조건으로는 나눌 수 없어요. 어려운 일을 하나만 줄여 주세요.';
-    return false}
-  const rungs=rungsFor(pick);
-  S.game={rungs,end:S.people.map((_,i)=>walk(rungs,i).end),done:S.people.map(()=>false)};
-  save();return true;
-}
-const NS='http://www.w3.org/2000/svg';
-const sv=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;return e};
-let timer=0;
-function draw2(sel=-1){
-  clearTimeout(timer);const g=S.game,n=S.people.length,svg=$('svg'),X=i=>360/n*(i+.5),top=64,bot=370,Y=k=>top+22+(bot-top-44)*(g.rungs.length<2?.5:k/(g.rungs.length-1));
-  svg.replaceChildren();
-  const w={fill:'none',stroke:'#d9c4a6','stroke-width':6,'stroke-linecap':'round'};
-  S.people.forEach((_,i)=>svg.append(sv('path',{...w,d:`M${X(i)} ${top}V${bot}`})));
-  g.rungs.forEach((c,k)=>svg.append(sv('path',{...w,d:`M${X(c)} ${Y(k)}H${X(c+1)}`})));
-  const end=sel<0?-1:g.end[sel],fs=n>6?11:n>4?13:15;
-  S.chores.forEach((c,i)=>{const bw=360/n-8;
-    const box=sv('rect',{x:X(i)-bw/2,y:bot+6,width:bw,height:46,rx:12,fill:'#f6e6cf'});
-    const words=c.length>5&&c.includes(' ')?c.split(' '):[c];
-    svg.append(box);const ts=words.map((t,j)=>sv('text',{x:X(i),y:bot+34+(j-(words.length-1)/2)*17,'text-anchor':'middle','font-size':fs,'font-weight':700,fill:'#3b2f28'},t));svg.append(...ts);
-    if(i===end)timer=setTimeout(()=>{box.setAttribute('fill',COLORS[sel]);ts.forEach(t=>t.setAttribute('fill','#fff'))},matchMedia('(prefers-reduced-motion:reduce)').matches?0:1500)});
-  if(sel>=0){let d=`M${X(sel)} ${top}`;walk(g.rungs,sel).path.forEach(([k,a,b])=>d+=`V${Y(k)}H${X(b)}`);d+=`V${bot}`;
-    const p=sv('path',{d,fill:'none',stroke:COLORS[sel],'stroke-width':9,'stroke-linecap':'round','stroke-linejoin':'round'});svg.append(p);
-    if(!matchMedia('(prefers-reduced-motion:reduce)').matches){const L=p.getTotalLength();p.style.strokeDasharray=L;p.animate([{strokeDashoffset:L},{strokeDashoffset:0}],{duration:1500,easing:'linear'})}}
-  S.people.forEach((t,i)=>{const b=sv('g',{role:'button',tabindex:0,style:'cursor:pointer','aria-label':t+' 사다리 타기'});
-    b.append(sv('circle',{cx:X(i),cy:34,r:n>6?20:27,fill:COLORS[i],stroke:i===sel?'#3b2f28':'none','stroke-width':4}),sv('text',{x:X(i),y:39,'text-anchor':'middle','font-size':t.length>3?10:fs,'font-weight':800,fill:'#fff'},t));
-    b.onclick=()=>draw2(i);b.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();draw2(i)}};svg.append(b)});
-  $('say').textContent=sel<0?'':`${S.people[sel]} → ${S.chores[end]}`;
-  const why=S.people.filter(p=>(S.hard[p]||[]).length).map(p=>`${p}: ${S.hard[p].join(', ')}`);
-  $('why').textContent=why.length?'오늘 어려운 일로 뺐어요. '+why.join(' / '):'';
-}
-function draw3(){
-  const g=S.game;
-  $('res').replaceChildren(...S.people.map((p,i)=>{const f=el('div',{className:'face',textContent:p.slice(0,3)});f.style.background=COLORS[i];
-    const b=el('button',{type:'button',textContent:g.done[i]?'다 했어요 ✓':'다 했어요',onclick:()=>{g.done[i]=!g.done[i];save();draw3()}});b.setAttribute('aria-pressed',g.done[i]);b.setAttribute('aria-label',p+' 다 했어요');
-    return el('div',{className:'res'},f,el('span',{},el('strong',{textContent:S.chores[g.end[i]]}),el('small',{textContent:g.done[i]?'고마워요!':'기다리고 있어요'})),b)}));
-  const d=g.done.filter(Boolean).length,n=g.done.length;
-  $('pct').textContent=`우리 가족이 함께 ${n}개 가운데 ${d}개를 해냈어요`;$('fill').style.width=d/n*100+'%';
-  $('cheer').hidden=d<n;$('cheer').textContent=S.cheer||'모두 해냈어요!';$('inM').value=S.cheer;
-}
-$('start').onclick=()=>{if(make()){draw2();show(2)}};
-$('again').onclick=()=>{if(make())draw2()};
-$('toRes').onclick=()=>{draw3();show(3)};
-$('back1').onclick=$('back3').onclick=()=>{draw1();show(1)};
-$('back2').onclick=()=>{draw2();show(2)};
-$('inM').oninput=e=>{S.cheer=e.target.value;save();$('cheer').textContent=S.cheer||'모두 해냈어요!'};
-draw1();
-if(S.game&&S.game.end&&S.game.end.length===S.people.length&&S.people.length===S.chores.length){draw3();show(3)}
-</script>
-</body>
-</html>
+function setup(top){const ps=people(),n=ps.length,m=S.picks.length;
+  return[top('오늘 집안일, 함께 나눠요',btn('ib',ic('users'),()=>familySheet(draw),{ariaLabel:'가족 고치기'})),
+  el('div',{className:'card'},el('div',{className:'row'},el('h2',{className:'sp',textContent:'누가 함께하나요?'}),btn('mini',[ic('ban'),'어려워요 고르기'],()=>hardSheet())),
+    el('div',{className:'who'},fam().map(p=>{const h=(S.hard[p.id]||[]).length;return btn('fp press',[face(p,62),p.name,h&&!S.out.includes(p.id)?el('i',{className:'no',textContent:h,style:'font-style:normal',ariaLabel:`어려운 일 ${h}개`}):null],()=>{S.out.includes(p.id)?S.out=S.out.filter(x=>x!==p.id):S.out.push(p.id);Snd.tap();st.save();draw()},{style:`--c:${colorOf(p)}`,ariaPressed:String(!S.out.includes(p.id))})}))),
+  el('div',{className:'card'},el('div',{className:'row',style:'margin-bottom:14px'},el('h2',{className:'sp',textContent:'오늘의 집안일'}),el('span',{className:'count',textContent:`${m}가지 골랐어요`})),
+    el('div',{className:'icg'},S.chores.map(c=>btn('',[pic(c),c.name],()=>{const on=S.picks.includes(c.id);if(!on&&m>=n)return toast(`${n}명이 한 가지씩 맡아요. 더 있으면 한 번 더 타요.`);on?S.picks=S.picks.filter(x=>x!==c.id):S.picks.push(c.id);Snd.tap();st.save();draw()},{ariaPressed:String(S.picks.includes(c.id))})),btn('',[el('span',{style:'height:54px;display:grid;place-items:center;color:var(--main)'},ic('plus',28)),'더하기'],addChore)),
+    el('label',{className:'sw',style:'margin-top:12px'},el('span',{className:'sp',textContent:'지난번과 다른 일 맡기'}),el('input',{type:'checkbox',checked:S.avoid,onchange:e=>{S.avoid=e.target.checked;st.save()}}))),
+  el('div',{className:'dock'},btn('cta',[ic('shuffle'),'사다리 타기'],start,{disabled:n<2||!m}))]}
+function addChore(){let icon='dish',name;sheet('집안일 더하기',close=>{const g=el('div',{className:'icg',style:'margin-top:14px'}),err=el('p',{className:'err'});const d=()=>g.replaceChildren(...ICON.map(i=>btn('',el('img',{src:`i/${i}.webp`,alt:NAMES[ICON.indexOf(i)]}),()=>{icon=i;d()},{ariaPressed:String(i===icon)})));d();name=el('input',{placeholder:'예) 현관 쓸기',maxLength:10});
+  const own=S.chores.filter(c=>!ICON.includes(c.id));return[el('label',{className:'f'},'어떤 일인가요?'),name,g,err,own.length?el('div',{className:'row',style:'flex-wrap:wrap;gap:8px;margin-bottom:12px'},own.map(c=>btn('mini',[c.name,ic('x')],()=>{S.chores=S.chores.filter(x=>x!==c);S.picks=S.picks.filter(x=>x!==c.id);st.save();draw();close()},{ariaLabel:`${c.name} 지우기`}))):null,btn('cta','더하기',()=>{const t=name.value.trim();if(!t||S.chores.some(c=>c.name===t))return err.textContent=t?'이미 있는 이름이에요.':'집안일 이름을 적어 주세요.';S.chores.push({id:'c'+Date.now(),name:t,icon});st.save();close();draw()})]})}
+function hardSheet(p0){let p=p0||people()[0];if(!p)return;sheet('오늘은 어려워요',close=>{const r=el('div',{className:'who',style:'margin:18px 0 16px'}),g=el('div',{className:'icg'});const d=()=>{r.replaceChildren(...people().map(q=>btn('fp press',[face(q,56),q.name],()=>{p=q;d()},{style:`--c:${colorOf(q)}`,ariaPressed:String(q===p)})));g.replaceChildren(...S.chores.map(c=>btn('',[pic(c),c.name],()=>{const h=S.hard[p.id]||(S.hard[p.id]=[]);isHard(p.id,c.id)?h.splice(h.indexOf(c.id),1):h.push(c.id);Snd.tap();st.save();d()},{ariaPressed:String(isHard(p.id,c.id))})))};d();return[r,g,el('div',{style:'height:16px'}),btn('cta','다 골랐어요',close)]},{sub:'고른 일은 사다리에서 그 사람에게 가지 않아요.',onclose:draw})}
+
+function start(){const ps=people(),cs=S.picks.slice();while(cs.length<ps.length)cs.push('rest');cs.length=ps.length;const mix=shuffle(cs),pick=(S.avoid&&choose(ps,mix,true))||choose(ps,mix);
+  if(!pick){const a=ps.find(p=>cs.every(c=>isHard(p.id,c))),b=cs.find(c=>ps.every(p=>isHard(p.id,c)));sheet('조금만 바꿔 볼까요?',close=>[el('div',{style:'height:20px'}),btn('cta','어려운 일 다시 고르기',()=>{close();setTimeout(()=>hardSheet(a),220)})],{sub:a?`${josa(a.name,'이','가')} 할 수 있는 일이 없어요. 하나만 다시 골라 주세요.`:b?`‘${chore(b).name}’ 맡을 사람이 없어요. 함께 할 방법을 이야기해 보세요.`:'이대로는 나눌 수 없어요. 어려운 일을 하나만 줄여 주세요.'});return}
+  play(ps,mix,rungsFor(pick))}
+const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+function play(ps,cs,rungs){const n=ps.length,res=ps.map((_,i)=>walk(rungs,i)),ran=new Set();const root=$('play');root.hidden=false;document.body.style.overflow='hidden';
+  const stage=el('div',{className:'stage'}),go=btn('cta',[ic('play'),'모두 출발하기'],()=>all()),line=hardLine();
+  root.replaceChildren(el('div',{className:'in'},el('div',{className:'top'},btn('ib flat',ic('chevron-left'),()=>{root.hidden=true;document.body.style.overflow=''},{ariaLabel:'돌아가기'}),el('div',{className:'sp'},el('h1',{textContent:'어떤 일을 만날까요?'}))),stage,line?el('p',{className:'why'},ic('heart'),el('span',{textContent:line+' 빼고 탔어요'})):el('div',{style:'height:14px'}),go));
+  const W=stage.clientWidth,H=stage.clientHeight,cw=W/n,X=i=>cw*(i+.5),fs=Math.min(64,cw-12),gw=Math.min(92,cw-8),gi=Math.min(60,gw-16),gh=gi+(n>5?44:36),T=fs+34,B=H-gh-4,y=k=>T+30+(B-T-60)*(rungs.length<2?.5:k/(rungs.length-1)),sw=n>5?6:9;
+  const svg=sv('svg',{viewBox:`0 0 ${W} ${H}`,'aria-hidden':'true'});stage.append(svg);const wood={fill:'none',stroke:'rgba(255,255,255,.26)','stroke-width':sw,'stroke-linecap':'round'};
+  ps.forEach((_,i)=>svg.append(sv('path',{...wood,d:`M${X(i)} ${T}V${B}`})));rungs.forEach((x,k)=>svg.append(sv('path',{...wood,d:`M${X(x)} ${y(k)}H${X(x+1)}`})));
+  const goals=cs.map((c,i)=>{const o=chore(c),g=el('div',{className:'goal',style:`left:${X(i)}px;top:${B+4}px;width:${gw}px;font-size:${n>5?12:14}px`},pic(o,gi),o.name);stage.append(g);return g});
+  const heads=ps.map((p,i)=>{const b=btn('st',[face(p,fs),p.name],()=>one(i),{style:`left:${X(i)}px;top:0;--c:${colorOf(p)}`,ariaLabel:`${p.name} 출발하기`});stage.append(b);return b});
+  function one(i,quiet){if(ran.has(i)){if(paths[i])svg.append(paths[i]);return}ran.add(i);const p=ps[i],c=colorOf(p),r=Math.min(13,cw/4);let d=`M${X(i)} ${T-6}`;res[i].path.forEach(([k,a,b])=>{const s=b>a?1:-1;d+=`V${y(k)-r}Q${X(a)} ${y(k)} ${X(a)+s*r} ${y(k)}H${X(b)-s*r}Q${X(b)} ${y(k)} ${X(b)} ${y(k)+r}`});d+=`V${B}`;
+    const glow=sv('path',{d,fill:'none',stroke:c,'stroke-width':sw+3,'stroke-linecap':'round','stroke-linejoin':'round',style:`filter:drop-shadow(0 0 7px ${c})`});svg.append(glow);paths[i]=glow;const L=glow.getTotalLength(),run=el('div',{className:'runner',style:`--c:${c}`},face(p,Math.min(46,fs*.75))),q=Math.min(46,fs*.75)/2;stage.append(run);heads[i].classList.add('gone');glow.style.strokeDasharray=L;
+    const ms=calm?1:2300+Math.random()*500,s=performance.now();let last=-1;const f=now=>{const u=Math.min(1,(now-s)/ms),e=u<.5?2*u*u:1-(2-2*u)**2/2,pt=glow.getPointAtLength(L*e);glow.style.strokeDashoffset=L*(1-e);run.style.transform=`translate(${pt.x-q}px,${pt.y-q}px)`;const z=Math.floor(e*9);if(z!==last&&!quiet){last=z;Snd.note([523,587,659,784,880][z%5],0,.16,.18)}
+      if(u<1)requestAnimationFrame(f);else{goals[res[i].end].style.setProperty('--c',c);goals[res[i].end].classList.add('hit');Snd.pop();buzz();fin.add(i);if(fin.size===n)finish()}};if(!quiet)Snd.swish();requestAnimationFrame(f)}
+  const paths=[],fin=new Set();function all(){go.disabled=true;ps.forEach((_,i)=>setTimeout(()=>one(i,i>0),i*(calm?0:260)))}
+  function finish(){Snd.good();go.disabled=false;go.replaceChildren(ic('check'),'오늘 할 일로 정하기');go.onclick=()=>{ps.forEach((p,i)=>{const c=cs[res[i].end];S.last[p.id]=[c];S.jobs.push({p:p.id,c,done:c==='rest',h:0})});st.save();root.hidden=true;document.body.style.overflow='';tab='jobs';draw();scrollTo(0,0)}}}
+
+function board(top){const J=S.jobs,real=J.filter(j=>j.c!=='rest'),n=real.length,d=real.filter(j=>j.done).length;
+  if(!J.length)return[top('오늘 할 일'),el('div',{className:'card empty'},el('img',{src:'i/table.webp',alt:''}),el('h2',{textContent:'아직 정한 일이 없어요'}),el('p',{textContent:'사다리를 타면 오늘 할 일이 여기에 모여요.',style:'margin:6px 0 18px'}),btn('cta',[ic('shuffle'),'사다리 타러 가기'],()=>{tab='ladder';draw()}))];
+  const r=ring(n?d/n:1,92,11,'#ffd34d','rgba(255,255,255,.22)',el('span',{className:'num',textContent:`${d}/${n}`}));
+  return[top('오늘 할 일'),el('div',{className:'hero'},r,el('div',{className:'sp'},el('h2',{textContent:d>=n?S.cheer:`${n-d}가지만 더 하면 돼요`}),el('p',{textContent:d>=n?'우리 가족이 모두 함께 해냈어요.':'우리 가족이 함께 채워 가는 동그라미예요.'}))),
+  ...J.map(j=>{const p=who(j.p)||{name:'가족'},c=chore(j.c),rest=j.c==='rest';return el('div',{className:'job'+(j.done?' ok':''),style:`--c:${colorOf(p)}`},btn('pic press',pic(c),()=>swap(j),{ariaLabel:`${c.name} 맡은 사람 바꾸기`}),el('div',{className:'sp'},el('strong',{textContent:c.name}),el('div',{className:'w'},face(p,30),p.name)),
+    rest?el('span',{className:'tag',textContent:'푹 쉬어요'}):el('div',{style:'display:grid;gap:6px;justify-items:end'},btn('done press',[j.done?ic('check'):null,j.done?'해냈어요':'다 했어요'],()=>{j.done=!j.done;const L=S.log[S.day]||(S.log[S.day]=[]);j.done?L.push(j.c):L.splice(L.indexOf(j.c),1);if(!j.done)j.h=0;st.save();draw();if(j.done){buzz();if(S.jobs.every(x=>x.done)){Snd.win();confetti()}else Snd.good()}},{ariaPressed:String(j.done)}),j.done?btn('hearts press',[ic('heart'),j.h?`고마워요 ${j.h}`:'고마워요'],()=>{j.h++;st.save();Snd.coin();draw()}):null))}),
+  btn('cta soft',[ic('shuffle'),'한 번 더 타기'],()=>{S.picks=[];tab='ladder';st.save();draw()}),el('p',{className:'mut small',textContent:'그림을 누르면 가족과 이야기해서 맡은 사람을 바꿀 수 있어요.',style:'text-align:center;margin-top:12px'})]}
+function swap(j){sheet(`‘${chore(j.c).name}’ 누가 맡을까요?`,close=>[el('div',{className:'who',style:'margin:20px 0 8px;flex-wrap:wrap'},famRow(j.p,p=>{const o=S.jobs.find(x=>x!==j&&x.p===p.id&&!x.done);if(o)o.p=j.p;j.p=p.id;st.save();Snd.pop();close();draw()},62))],{sub:'서로 이야기한 다음에 바꿔 주세요.'})}
+function week(top){const t=dayKey(),days=Array.from({length:7},(_,i)=>dayAdd(t,i-6)),n=days.reduce((s,d)=>s+(S.log[d]||[]).length,0),cnt={};if(S.demo&&!S.log[t])S.log[t]=S.jobs.filter(j=>j.done).map(j=>j.c);days.forEach(d=>(S.log[d]||[]).forEach(c=>cnt[c]=(cnt[c]||0)+1));const best=Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,3);
+  const total=days.reduce((s,d)=>s+(S.log[d]||[]).length,0);const inp=el('input',{className:'t',value:S.cheer,maxLength:20,ariaLabel:'응원 문구',onchange:e=>{S.cheer=e.target.value.trim()||S.cheer;st.save();toast('응원 문구를 저장했어요.')}});
+  return[top('함께 해낸 일주일'),el('div',{className:'card'},el('p',{className:'mut bold',textContent:'지난 7일 동안 우리 가족이'}),el('div',{className:'num',style:'font-size:40px;margin-top:4px',textContent:`${total}가지를 해냈어요`}),el('div',{className:'pict'},days.map(d=>{const L=S.log[d]||[],e=el('div',{className:d===t?'t':''},el('div',{className:'col'},L.slice(0,4).map(c=>pic(chore(c))),L.length>4?el('span',{textContent:'+'+(L.length-4)}):null),el('span',{textContent:d===t?'오늘':WD[asDay(d).getDay()]}));e.setAttribute('aria-label',`${nice(d)} ${L.length}가지`);return e}))),
+  best.length?el('div',{className:'card'},el('h2',{textContent:'우리 집에 가장 자주 필요한 손길',style:'margin-bottom:12px'}),...best.map(([c,k])=>el('div',{className:'row',style:'margin-top:8px'},pic(chore(c),46),el('strong',{className:'sp',textContent:chore(c).name}),el('span',{className:'num',style:'font-size:19px',textContent:`${k}번`})))):null,
+  el('div',{className:'card'},el('h2',{textContent:'모두 해냈을 때 나오는 응원 문구',style:'margin-bottom:12px'}),inp,el('label',{className:'sw',style:'margin-top:12px'},el('span',{className:'sp',textContent:'소리 켜기'}),el('input',{type:'checkbox',checked:Snd.on,onchange:e=>setSound(e.target.checked)})))]}
+const bar=starter(st,demo,()=>{tab='ladder';draw()},{title:'오늘의 집안일',sub:'사다리가 공평하게 나누고, 가족이 함께 채워요.',img:'i/dish.webp',points:[['ban','하기 어려운 일은 미리 빼요'],['shuffle','사다리 길을 눈으로 따라가요'],['hand-heart','해낸 일에 고마움을 전해요']]});
+if(!S.demo&&st.has()===false)tab='ladder';draw();
+</script></body></html>
