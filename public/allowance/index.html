@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>용돈 기입장</title><link rel="stylesheet" href="../app.css">
+<style>
+:root{--main:#2563a8}
+.left{text-align:center;padding:18px 12px}.left b{display:block;font-size:42px;line-height:1.2;letter-spacing:-1px}
+.in{background:var(--ok)}.out{background:var(--main)}
+.amt{font-weight:800;font-size:18px;white-space:nowrap}.plus{color:var(--ok)}.minus{color:var(--main)}
+.moods{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.moods button{flex-direction:column;min-height:84px;font-size:15px;gap:4px}.moods button[aria-pressed=true]{background:#5b4a3f;color:#fff}
+svg.m{width:36px;height:36px;flex:none}
+</style></head><body><main>
+<section id="home">
+  <h1>용돈 기입장</h1>
+  <div class="card left"><span>지금 남은 돈</span><b id="left"></b></div>
+  <div class="card"><div class="row"><div class="sp"><strong id="gName"></strong></div><button class="mini" id="goal">목표 바꾸기</button></div><div class="bar"><i id="gBar"></i></div><span id="gText"></span></div>
+  <div class="two"><button class="big in" id="bIn">받았어요</button><button class="big out" id="bOut">썼어요</button></div>
+  <button class="go" id="bWish" style="background:#7b3fa0">하루 생각하기</button>
+  <div class="note" id="say"></div>
+  <h2>최근 기록</h2><div id="list"></div>
+  <h2>기록 지키기</h2><p>기록은 이 기기에만 있어요. 가끔 파일로 내려받아 두세요.</p>
+  <div class="two"><button id="exp">파일로 내려받기</button><button id="imp">파일 불러오기</button></div><input type="file" id="file" accept="application/json,.json" hidden>
+</section>
+<section id="wish" hidden>
+  <h1>하루 생각하기</h1><p>사고 싶은 물건을 적어 두면 하루 뒤에 다시 물어볼게요.</p>
+  <form id="wf" class="card"><label for="wn">사고 싶은 물건</label><input id="wn" maxlength="20"><label for="wp">가격</label><input id="wp" inputmode="numeric" placeholder="예) 7000"><div class="msg" id="wm" role="status"></div><button class="go" style="margin-top:4px">적어 두기</button></form>
+  <div id="wl"></div><div class="note" id="kept"></div><button class="go" id="back">용돈 기입장으로 가기</button>
+</section>
+<a class="home" href="../">다른 앱 보기</a></main>
+<dialog id="dlg"><form id="f"><h2 id="dt"></h2><label for="fa">금액</label><input id="fa" inputmode="numeric" placeholder="예) 1500"><label for="fk">종류</label><select id="fk"></select><label for="fm">메모</label><input id="fm" maxlength="20"><label for="fd">날짜</label><input id="fd" type="date"><div id="moodBox"><label>사고 나니 기분이 어떤가요?</label><div class="moods" id="moods"></div></div><div class="msg" id="fmsg" role="status"></div><div class="two"><button type="button" id="no">그만두기</button><button class="big out" style="min-height:46px;font-size:17px">저장하기</button></div></form></dialog>
+<script src="../app.js"></script>
+<script>
+const KIND={in:['용돈','선물','심부름','기타'],out:['간식','문구','장난감','선물','기타']};
+const MOOD={good:['기뻐요','#ffd36b','M11 22q7 8 14 0'],ok:['그저 그래요','#e6ddd2','M12 24h12'],bad:['아쉬워요','#bcd4ec','M11 26q7-7 14 0']};
+const DAY=864e5;
+const st=store('allowance-v1',()=>({tx:[],goal:{name:'보드게임',amt:20000},wish:[],kept:0}));const S=st.d;
+/* 남은 돈은 따로 적어 두지 않고 기록에서 늘 새로 계산해요 */
+const total=tx=>tx.reduce((s,x)=>s+(x.type==='in'?x.amt:-x.amt),0);
+const num=t=>{const s=String(t).replace(/[,\s원]/g,'');return/^\d{1,8}$/.test(s)&&+s>0?+s:null};
+const mood=k=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 36 36');s.setAttribute('class','m');s.setAttribute('aria-hidden','true');s.innerHTML=`<circle cx="18" cy="18" r="16" fill="${MOOD[k][1]}" stroke="#3b2f28" stroke-width="2"/><circle cx="12.5" cy="15" r="2" fill="#3b2f28"/><circle cx="23.5" cy="15" r="2" fill="#3b2f28"/><path d="${MOOD[k][2]}" fill="none" stroke="#3b2f28" stroke-width="2.4" stroke-linecap="round"/>`;return s};
+function draw(){
+  const t=total(S.tx),g=S.goal;$('left').textContent=won(t);$('gName').textContent='저금 목표: '+g.name;
+  $('gBar').style.width=Math.max(0,Math.min(100,t/g.amt*100))+'%';$('gText').textContent=t>=g.amt?'목표만큼 모았어요!':`${won(g.amt-Math.max(0,t))} 더 모으면 돼요`;
+  const m=dayKey().slice(0,7),out=S.tx.filter(x=>x.type==='out'&&x.date.startsWith(m)),good={};
+  out.filter(x=>x.mood==='good').forEach(x=>good[x.kind]=(good[x.kind]||0)+1);const best=Object.entries(good).sort((a,b)=>b[1]-a[1])[0];
+  $('say').textContent=t<0?'적은 돈이 받은 돈보다 많아요. 빠진 기록이 있는지 살펴볼까요?':best?`이번 달에 나를 가장 기쁘게 한 것은 ‘${best[0]}’이에요. 다음에는 어떻게 쓰고 싶나요?`:'오늘 쓴 돈을 적어 볼까요? 1분이면 충분해요.';
+  const L=S.tx.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:b.id-a.id);
+  $('list').replaceChildren(...(L.length?L.map(x=>el('div',{className:'item'},x.mood?mood(x.mood):null,el('div',{className:'sp'},el('strong',{textContent:x.memo||x.kind}),el('small',{textContent:`${+x.date.slice(5,7)}월 ${+x.date.slice(8)}일 · ${x.kind}`})),el('span',{className:'amt '+(x.type==='in'?'plus':'minus'),textContent:(x.type==='in'?'+':'-')+won(x.amt)}),el('button',{className:'mini',textContent:'고치기',onclick:()=>open_(x.type,x)}))):[el('p',{textContent:'아직 기록이 없어요. 받은 돈부터 적어 보세요.'})]));
+}
+let cur=null,cm='';
+function moods(){ $('moods').replaceChildren(...Object.keys(MOOD).map(k=>{const b=el('button',{type:'button',onclick:()=>{cm=cm===k?'':k;moods()}},mood(k),MOOD[k][0]);b.setAttribute('aria-pressed',cm===k);return b}))}
+function open_(type,x,pre={}){cur={type,x,pre};cm=x&&x.mood||'';$('dt').textContent=x?'기록 고치기':type==='in'?'받은 돈 적기':'쓴 돈 적기';$('fa').value=x?x.amt:pre.amt||'';$('fm').value=x?x.memo:pre.memo||'';$('fd').value=x?x.date:dayKey();
+  $('fk').replaceChildren(...KIND[type].map(k=>el('option',{textContent:k,selected:x&&x.kind===k})));$('moodBox').hidden=type==='in';moods();$('fmsg').textContent='';$('no').textContent=x?'기록 지우기':'그만두기';$('dlg').showModal()}
+$('no').onclick=()=>{if(cur.x){S.tx.splice(S.tx.indexOf(cur.x),1);st.save();draw()}$('dlg').close()};
+$('f').onsubmit=e=>{e.preventDefault();const a=num($('fa').value);if(!a){$('fmsg').textContent='금액은 0보다 큰 숫자로 적어 주세요.';return}
+  const v={type:cur.type,amt:a,kind:$('fk').value,memo:$('fm').value.trim(),date:$('fd').value||dayKey(),mood:cur.type==='out'?cm:''};
+  if(cur.x)Object.assign(cur.x,v);else S.tx.push({id:Date.now(),...v});if(cur.pre.done)cur.pre.done();st.save();$('dlg').close();draw();if(!$('wish').hidden)drawW()};
+$('bIn').onclick=()=>open_('in');$('bOut').onclick=()=>open_('out');
+$('goal').onclick=()=>{const n=prompt('무엇을 위해 모으나요?',S.goal.name);if(!n)return;const a=num(prompt('얼마를 모을까요?',S.goal.amt)||'');if(!a){alert('금액은 0보다 큰 숫자로 적어 주세요.');return}S.goal={name:n.trim().slice(0,15)||S.goal.name,amt:a};st.save();draw()};
+function drawW(){
+  const now=Date.now();$('wl').replaceChildren(...S.wish.map(w=>{const left=w.at+DAY-now,all=Math.ceil(left/6e4),h=Math.floor(all/60),m=all%60,ready=left<=0;
+    const c=el('div',{className:'card'},el('div',{className:'row'},el('strong',{className:'sp',textContent:w.name}),el('span',{className:'amt',textContent:won(w.price)})));
+    if(!ready)c.append(el('p',{style:'margin:6px 0 0',textContent:h?`${h}시간${m?` ${m}분`:''} 뒤에 다시 물어볼게요.`:`${m}분 뒤에 다시 물어볼게요.`}));
+    else c.append(el('p',{style:'margin:6px 0 0;font-weight:700;color:var(--ink)',textContent:'아직도 사고 싶나요?'}),el('div',{className:'two',style:'margin-top:6px'},el('button',{className:'out',style:'color:#fff',textContent:'살래요',onclick:()=>open_('out',null,{amt:w.price,memo:w.name,done:()=>S.wish.splice(S.wish.indexOf(w),1)})}),el('button',{className:'in',style:'color:#fff',textContent:'안 살래요',onclick:()=>{S.kept+=w.price;S.wish.splice(S.wish.indexOf(w),1);st.save();drawW()}})));return c}));
+  $('kept').textContent=S.kept?`내가 지킨 돈 ${won(S.kept)}`:'기다린 뒤에 사지 않기로 하면 ‘내가 지킨 돈’에 더해 드려요.'}
+$('wf').onsubmit=e=>{e.preventDefault();const n=$('wn').value.trim(),p=num($('wp').value);if(!n||!p){$('wm').textContent=n?'가격은 0보다 큰 숫자로 적어 주세요.':'물건 이름을 적어 주세요.';return}S.wish.push({id:Date.now(),name:n,price:p,at:Date.now()});st.save();e.target.reset();$('wm').textContent='';drawW()};
+const go=w=>{$('home').hidden=w;$('wish').hidden=!w;w?drawW():draw();scrollTo(0,0)};$('bWish').onclick=()=>go(true);$('back').onclick=()=>go(false);
+$('exp').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(S)],{type:'application/json'})),download:`용돈기입장_${dayKey()}.json`});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)};
+$('imp').onclick=()=>$('file').click();
+const clean=v=>{if(!v||!Array.isArray(v.tx))throw 0;const tx=v.tx.filter(x=>x&&num(x.amt)&&(x.type==='in'||x.type==='out')&&/^\d{4}-\d\d-\d\d$/.test(x.date)).map((x,i)=>({id:+x.id||i,type:x.type,amt:+x.amt,kind:String(x.kind||'기타').slice(0,10),memo:String(x.memo||'').slice(0,20),date:x.date,mood:MOOD[x.mood]?x.mood:''}));
+  if(tx.length!==v.tx.length)throw 0;const g=v.goal&&num(v.goal.amt)?{name:String(v.goal.name).slice(0,15),amt:+v.goal.amt}:S.goal;return{tx,goal:g,wish:(Array.isArray(v.wish)?v.wish:[]).filter(w=>w&&w.name&&num(w.price)&&+w.at).map(w=>({id:+w.id||0,name:String(w.name).slice(0,20),price:+w.price,at:+w.at})),kept:Math.max(0,+v.kept||0)}};
+$('file').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;try{const v=clean(JSON.parse(await f.text()));if(confirm('지금 기록이 파일 속 기록으로 바뀌어요. 불러올까요?')){st.replace(v);draw()}}catch(x){alert('용돈 기입장에서 내려받은 파일이 아니에요. 기록은 그대로 두었어요.')}};
+draw();
+</script></body></html>

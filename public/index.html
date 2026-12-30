@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>우리 가족 DIY 앱</title><meta name="description" content="가족이 함께 만들고 함께 자라는 여섯 가지 앱">
+<meta property="og:title" content="우리 가족 DIY 앱"><meta property="og:description" content="가족이 함께 만들고 함께 자라는 여섯 가지 앱"><meta property="og:image" content="https://family-diy.chaessam.com/img/og.png"><meta property="og:type" content="website">
+<meta name="theme-color" content="#fff7ea"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png"><link rel="stylesheet" href="app.css">
+<style>
+header{text-align:center}header img{width:260px}header h1{font-size:30px}#visit{font-size:15px;min-height:1.5em}
+.apps{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}.apps a{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px 10px 12px;text-align:center;text-decoration:none;color:var(--ink);font-weight:800;font-size:18px}.apps img{height:92px;max-width:100%;object-fit:contain;display:block;margin:0 auto 8px}.apps small{display:block;font-size:14px;font-weight:500;color:var(--soft);line-height:1.4}
+.tools{display:grid;gap:10px}.tools button{width:100%}footer{text-align:center;margin-top:26px}footer a{color:var(--ink);font-weight:700;text-decoration:none;display:block;margin-bottom:8px}footer .p{font-size:13px;font-weight:400;text-decoration:underline;color:var(--soft)}#qr svg{width:min(260px,100%);height:auto;display:block;margin:10px auto;background:#fff;border-radius:16px}
+</style></head><body><main>
+<header><img src="img/family.png" alt=""><h1>우리 가족 DIY 앱</h1><div id="visit"></div><p>책에서 만든 여섯 가지 앱을 먼저 만나 보세요.</p></header>
+<nav class="apps" id="apps"></nav>
+<div class="tools"><button class="go" id="invite">친구 초대하기</button><a class="btn" href="/prompts.html" style="width:100%">책 속 프롬프트 복사하기</a><button id="qrb">QR 코드 보기</button><button id="inst">앱 설치하기</button></div>
+<footer><a href="https://chaessam.com">채쌤 스튜디오로 가기 →</a><a class="p" href="/privacy.html">개인정보처리방침</a></footer>
+</main>
+<dialog id="qr"><h2>휴대폰으로 찍어 주세요</h2><div id="qs"></div><p id="qa" style="text-align:center"></p><button class="go" id="copy">주소 복사하기</button><button id="qx" style="width:100%;margin-top:10px">창 닫기</button></dialog>
+<dialog id="how"><h2>앱 설치하기</h2><p id="ht" style="white-space:pre-line;color:var(--ink)"></p><button class="go" id="hx">창 닫기</button></dialog>
+<script src="app.js"></script><script src="qrcode.js"></script>
+<script>
+[['ladder','ladder','집안일 사다리타기','공평하게 나눠요'],['allowance','pause','용돈 기입장','쓰기 전에 멈춰요'],['calendar','sorry','가족 공유 캘린더','약속을 함께 지켜요'],['exercise','hiker','운동 챌린지','쉬었다가 또 가요'],['brushing','brush','양치질 타이머','스스로 닦아요'],['tidy','chest','정리정돈 모험','작게 시작해요']].forEach(([d,i,n,t])=>$('apps').append(el('a',{href:d+'/'},el('img',{src:`img/${i}.png`,alt:''}),n,el('small',{textContent:t}))));
+fetch('/api/visit',{method:'POST'}).then(r=>r.ok?r.json():0).then(v=>{if(v)$('visit').textContent=`오늘의 입장 ${v.today.toLocaleString()} · 누적 입장 ${v.total.toLocaleString()}`}).catch(()=>{});
+const URL_=location.origin+'/';
+async function copy(t,b){try{await navigator.clipboard.writeText(t)}catch(e){const a=el('textarea',{value:t});(document.querySelector('dialog[open]')||document.body).append(a);a.select();document.execCommand('copy');a.remove()}const o=b.textContent;b.textContent='복사했어요. 붙여 넣어 보내세요';setTimeout(()=>b.textContent=o,2200)}
+$('invite').onclick=async()=>{const m={title:'우리 가족 DIY 앱',text:'가족이 함께 쓰는 여섯 가지 앱이에요. 같이 해 봐요!',url:URL_};if(navigator.share){try{await navigator.share(m);return}catch(e){if(e.name==='AbortError')return}}copy(m.text+'\n'+m.url,$('invite'))};
+$('qrb').onclick=()=>{const q=qrcode(0,'M');q.addData(URL_);q.make();$('qs').innerHTML=q.createSvgTag({cellSize:8,margin:24,scalable:true});$('qa').textContent=URL_.replace(/^https?:\/\/|\/$/g,'');$('qr').showModal()};$('copy').onclick=()=>copy(URL_,$('copy'));$('qx').onclick=()=>$('qr').close();$('hx').onclick=()=>$('how').close();
+let ask=null;const inApp=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+if(inApp())$('inst').hidden=true;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e});addEventListener('appinstalled',()=>$('inst').hidden=true);
+$('inst').onclick=async()=>{if(ask){const a=ask;ask=null;a.prompt();return}const u=navigator.userAgent,ios=/iPhone|iPad|iPod/.test(u)||(/Mac/.test(u)&&navigator.maxTouchPoints>1);
+$('ht').textContent=/KAKAOTALK/i.test(u)?'카카오톡 안에서는 설치할 수 없어요.\n화면 아래나 위의 메뉴에서 ‘다른 브라우저로 열기’를 눌러 주세요.':ios?'1. 사파리에서 이 주소를 열어요.\n2. 공유 버튼을 눌러요.\n3. ‘홈 화면에 추가’를 눌러요.':/SamsungBrowser/.test(u)?'1. 아래쪽 메뉴 버튼을 눌러요.\n2. ‘현재 페이지 추가’를 눌러요.\n3. ‘홈 화면’을 골라요.':/Android/.test(u)?'1. 크롬 오른쪽 위의 점 세 개를 눌러요.\n2. ‘홈 화면에 추가’를 눌러요.':'크롬이나 엣지 주소창 오른쪽의 설치 버튼을 눌러 주세요.\n버튼이 없으면 메뉴에서 ‘앱 설치’를 찾아보세요.';$('how').showModal()};
+if('serviceWorker'in navigator)navigator.serviceWorker.register('/sw.js').catch(()=>{});
+</script></body></html>

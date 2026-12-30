@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>정리정돈 모험</title><link rel="stylesheet" href="../app.css">
+<style>
+:root{--main:#7b3fa0;--bg:#f7f1fa;--line:#e2d3ea;--pale:#ecdff3}
+.map{position:relative;background:linear-gradient(#cdeaf3,#e2f3dc);border-radius:24px;border:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:10px;overflow:hidden}
+.place{position:relative;background:none;flex-direction:column;gap:2px;min-height:168px;padding:6px;border-radius:20px;z-index:1}.place img{width:122px;height:112px;object-fit:contain}
+.place b{font-size:18px}.place small{font-size:14px;font-weight:600;color:var(--soft);background:rgba(255,255,255,.85);border-radius:9px;padding:0 8px}
+.place.f0 img{filter:grayscale(1) opacity(.35)}.place.f1 img{filter:grayscale(.6) opacity(.6)}.place.f2 img{filter:grayscale(.25) opacity(.85)}.place.f3{background:radial-gradient(circle,#fff6c4 30%,rgba(255,246,196,0) 72%)}
+.map svg{position:absolute;inset:0;width:100%;height:100%}.gem{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px}.gem img{height:52px}
+#run{text-align:center;min-height:80vh;flex-direction:column;justify-content:center;display:flex}#run h1{font-size:34px;margin:0 0 14px}#run img{height:210px;margin:0 auto}#left{font-size:22px;font-weight:700;margin:10px 0}
+</style></head><body><main>
+<section id="home"><h1>정리정돈 모험</h1><p>장소를 누르고, 화면에서 눈을 떼고, 진짜 방을 정리해요.</p><div class="gem"><img src="../img/chest.png" alt=""><span id="gem"></span></div><div class="map" id="map"></div><div class="two"><button id="book">물건 주소록 보기</button><button id="edit">임무 바꾸기</button></div></section>
+<section id="run" hidden><p id="where"></p><h1 id="job"></h1><img src="../img/hourglass.png" alt=""><div id="left"></div><button class="go" id="done">해냈어요</button><div class="two" id="over" hidden><button id="more">더 할래요</button><button id="stop">오늘은 여기까지</button></div></section>
+<a class="home" href="../">다른 앱 보기</a></main>
+<dialog id="dlg"><h2 id="dt"></h2><p id="dp"></p><div id="dl"></div><button class="go" id="dx" style="min-height:48px;font-size:17px">지도로 가기</button></dialog>
+<dialog id="ed"><h2>임무 바꾸기</h2><p>5분 안에 끝낼 수 있게 작게 적어요.</p><div id="el"></div><div class="two"><button id="ex">그만두기</button><button id="es" style="background:var(--main);color:#fff">저장하기</button></div></dialog>
+<dialog id="bk"><h2>물건 주소록</h2><p>물건마다 돌아갈 집을 정해 주세요.</p><form id="bf"><input id="bn" maxlength="15" placeholder="물건 이름 예) 가위" aria-label="물건 이름"><input id="ba" maxlength="25" placeholder="돌아갈 자리 예) 책상 두 번째 서랍" aria-label="돌아갈 자리" style="margin-top:8px"><button class="go" style="min-height:48px;font-size:17px">주소 적기</button></form><label for="bq">물건 찾기</label><input id="bq"><div id="bl" style="margin-top:10px"></div><button class="go" id="bx" style="min-height:48px;font-size:17px;background:#6f5f53">지도로 가기</button></dialog>
+<script src="../app.js"></script>
+<script>
+const PL=[['desk','연필 섬','책상'],['cave','양말 동굴','옷장'],['books','이야기 산','책장'],['bed','먼지 바다','침대 밑']];
+const JOB=[['연필 다섯 자루 꽂기','책상 위 종이 모으기','다 쓴 물건 제자리에 두기'],['양말 짝 두 켤레 맞추기','벗어 둔 옷 바구니에 넣기','옷걸이에 옷 세 벌 걸기'],['누운 책 다섯 권 세우기','같은 크기 책끼리 모으기','읽을 책 한 권 꺼내 두기'],['장난감 세 개 꺼내기','짝 잃은 물건 고민 상자에 넣기','먼지 한 번 닦기']];
+const st=store('tidy-v1',()=>({gems:0,day:'',did:{},jobs:JOB.map(x=>x.slice()),book:[]})),S=st.d,MIN=5*60*1000;
+let now=null,end=0,tick=0;
+function newDay(){if(S.day!==dayKey()){S.day=dayKey();S.did={};st.save()}}
+const cnt=i=>[0,1,2].filter(j=>S.did[i+'-'+j]).length;
+function draw(){newDay();$('gem').textContent=`모은 보물 ${S.gems}개`;const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('preserveAspectRatio','none');s.innerHTML='<path d="M41 23Q50 17 59 23M61 32C52 40 49 52 41 66M41 80Q50 86 59 80" fill="none" stroke="#a98a5b" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" vector-effect="non-scaling-stroke"/>';
+  $('map').replaceChildren(s,...PL.map(([f,n,r],i)=>el('button',{className:'place f'+cnt(i),onclick:()=>open_(i)},el('img',{src:`../img/${f}.png`,alt:''}),el('b',{textContent:n}),el('small',{textContent:cnt(i)===3?'환하게 빛나요!':`${r} · 임무 ${cnt(i)}/3`}))))}
+function open_(i){$('dt').textContent=PL[i][1];$('dp').textContent=cnt(i)===3?'세 가지 임무를 모두 해냈어요. 진짜 방도 한번 둘러볼까요?':'하나만 골라서 시작해요. 첫 번째 임무가 가장 쉬워요.';
+  $('dl').replaceChildren(...S.jobs[i].map((t,j)=>{const ok=!!S.did[i+'-'+j];return el('div',{className:'item'},el('strong',{className:'sp',textContent:t}),el('button',{className:'mini',textContent:ok?'완료':'시작하기',disabled:ok,onclick:()=>start(i,j)}))}));if(!$('dlg').open)$('dlg').showModal()}
+function show(r){$('home').hidden=r;$('run').hidden=!r;scrollTo(0,0)}
+function start(i,j){now=[i,j];end=Date.now()+MIN;$('dlg').close();$('where').textContent=PL[i][1];$('job').textContent=S.jobs[i][j];$('over').hidden=true;show(true);clearInterval(tick);tick=setInterval(time,250);time()}
+function time(){const s=Math.max(0,Math.ceil((end-Date.now())/1000));$('left').textContent=s?`${Math.floor(s/60)}분 ${s%60}초 남았어요`:'모래가 다 내려왔어요. 어떻게 할까요?';$('over').hidden=s>0;if(!s)clearInterval(tick)}
+function quit(){clearInterval(tick);now=null;show(false);draw()}
+$('done').onclick=()=>{if(!now)return;newDay();const[i,j]=now,k=i+'-'+j;if(!S.did[k]){S.did[k]=1;S.gems++;st.save()}quit();open_(i)};
+$('more').onclick=()=>{end=Date.now()+MIN;clearInterval(tick);tick=setInterval(time,250);time()};$('stop').onclick=quit;$('dx').onclick=()=>$('dlg').close();
+$('edit').onclick=()=>{$('el').replaceChildren(...PL.flatMap(([,n,r],i)=>[el('label',{textContent:`${n} (${r})`}),...S.jobs[i].map((t,j)=>{const x=el('input',{value:t,maxLength:20,style:'margin-bottom:6px'});x.dataset.k=i+'-'+j;x.setAttribute('aria-label',`${n} ${j+1}번째 임무`);return x})]));$('ed').showModal()};
+$('ex').onclick=()=>$('ed').close();$('es').onclick=()=>{$('el').querySelectorAll('input').forEach(x=>{const[i,j]=x.dataset.k.split('-');S.jobs[i][j]=x.value.trim()||JOB[i][j]});st.save();$('ed').close()};
+const books=()=>{const q=$('bq').value.trim(),L=S.book.filter(b=>b[0].includes(q));$('bl').replaceChildren(...(L.length?L.map(b=>el('div',{className:'item'},el('div',{className:'sp'},el('strong',{textContent:b[0]}),el('small',{textContent:b[1]})),el('button',{className:'mini',textContent:'지우기',onclick:()=>{S.book.splice(S.book.indexOf(b),1);st.save();books()}}))):[el('p',{textContent:q?'아직 주소가 없는 물건이에요.':'자주 잃어버리는 물건부터 적어 보세요.'})]))};
+$('book').onclick=()=>{$('bq').value='';books();$('bk').showModal()};$('bx').onclick=()=>$('bk').close();$('bq').oninput=books;$('bf').onsubmit=e=>{e.preventDefault();const n=$('bn').value.trim(),a=$('ba').value.trim();if(!n||!a)return;S.book.unshift([n,a]);st.save();e.target.reset();books()};
+draw();
+</script></body></html>

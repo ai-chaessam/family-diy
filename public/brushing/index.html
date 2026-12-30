@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>양치질 타이머</title><link rel="stylesheet" href="../app.css">
+<style>
+:root{--main:#0f7480;--bg:#eef8f8;--line:#c9e2e3;--pale:#d8ecec}
+main{text-align:center}.st{position:relative;max-width:420px;margin:6px auto}.st svg{width:100%;display:block}
+#where{font-size:34px;font-weight:800;line-height:1.25;margin:8px 0 0}#time{font-size:20px;font-weight:700;color:var(--soft)}
+.go{min-height:84px;font-size:28px;border-radius:24px}.on{animation:b 1s ease-in-out infinite}@keyframes b{50%{opacity:.45}}
+.q{font-size:26px;font-weight:800;line-height:1.4;margin:18px 0}#set{text-align:left}.germs{display:flex;justify-content:center;gap:6px;min-height:52px;align-items:flex-end}.germs img{height:50px;transition:.5s}.germs .gone{opacity:.12;transform:scale(.4)}.germs .now{transform:scale(1.12)}
+</style></head><body><main>
+<section id="play"><div class="germs" id="germs" aria-hidden="true"></div>
+<div class="st"><svg id="svg" viewBox="0 0 400 400" role="img" aria-label="지금 닦을 곳을 보여 주는 이 그림"></svg></div>
+<div id="where" role="status">2분 동안 닦아요</div><div id="time"></div>
+<button class="go" id="go">시작하기</button><div class="two"><button id="re">처음부터 하기</button><button id="opt">시간 바꾸기</button></div></section>
+<section id="done" hidden><h1 style="font-size:34px;margin-top:20px">반짝반짝! 다 닦았어요</h1><div class="st" style="max-width:260px"><svg viewBox="0 0 200 200" id="smile"></svg></div><p>이제 가족과 이야기해 볼까요?</p><div class="card q" id="q"></div><button class="go" id="nq" style="min-height:60px;font-size:20px">다른 질문 보기</button><div class="two"><button id="aq">질문 더하기</button><button id="home">처음으로 가기</button></div></section>
+<a class="home" href="../">다른 앱 보기</a></main>
+<dialog id="set"><h2>한 군데를 몇 초씩 닦을까요?</h2><p>치과에서 배운 방법이 있다면 그 방법을 먼저 따라 주세요.</p><div class="pick" id="secs"></div><label class="row" style="font-weight:700"><input type="checkbox" id="snd" style="width:24px;min-height:24px"> 닦을 곳이 바뀔 때 소리 내기</label><button class="go" id="ok" style="min-height:54px;font-size:19px">이대로 하기</button></dialog>
+<script src="../app.js"></script>
+<script>
+const PART=['윗니 바깥쪽','윗니 안쪽','윗니 씹는 면','아랫니 바깥쪽','아랫니 안쪽','아랫니 씹는 면'];
+const QS=['오늘 가장 고마웠던 일은 무엇인가요?','오늘 나를 웃게 한 일은 무엇인가요?','오늘 조금 속상했던 일이 있었나요?','내일 가장 기대되는 일은 무엇인가요?','오늘 누군가를 도와준 일이 있나요?'];
+const st=store('brushing-v1',()=>({sec:20,sound:true,qs:[]})),S=st.d;
+/* 1초씩 빼지 않아요. 시작한 시각과 지금 시각을 비교해서 흐른 시간을 알아내요 */
+let base=0,from=0,run=false,part=-1,tick=0,lock=null,ac=null;
+const passed=(now=Date.now())=>base+(run?now-from:0),all=()=>S.sec*6*1000;
+const NS='http://www.w3.org/2000/svg',sv=(t,a)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);return e};
+/* 이 그림: 위쪽 활 모양이 윗니, 아래쪽이 아랫니. 한 활을 바깥, 씹는 면, 안쪽 세 줄로 나눠요 */
+const pt=(up,r,deg)=>{const a=deg*Math.PI/180;return[200+r*1.02*Math.cos(a),(up?192:208)+(up?-1:1)*r*.98*Math.sin(a)]};
+function arc(up,r){let d='';for(let g=8;g<=172;g+=4){const[x,y]=pt(up,r,g);d+=(d?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d}
+function mouth(svg,now,clean){svg.replaceChildren();
+  svg.append(sv('circle',{cx:200,cy:200,r:186,fill:'none',stroke:'#cfe5e6','stroke-width':16}));const C=2*Math.PI*186;
+  svg.append(sv('circle',{id:'ring',cx:200,cy:200,r:186,fill:'none',stroke:'#0f7480','stroke-width':16,'stroke-linecap':'round','stroke-dasharray':C,'stroke-dashoffset':0,transform:'rotate(-90 200 200)'}));
+  svg.append(sv('circle',{cx:200,cy:200,r:168,fill:'#f7b9b4'}),sv('ellipse',{cx:200,cy:200,rx:66,ry:58,fill:'#c85f63'}));
+  [true,false].forEach((up,k)=>{for(let i=0;i<10;i++){const g=16+i*16.4,[x,y]=pt(up,118,g),rot=(up?90-g:g-90);svg.append(sv('rect',{x:x-17,y:y-27,width:34,height:54,rx:12,fill:'#fff',stroke:'#7aa5a8','stroke-width':3,transform:`rotate(${rot} ${x} ${y})`}))}
+    [[151,0],[85,1],[118,2]].forEach(([r,j])=>{const id=k*3+j;if(id===now)svg.append(sv('path',{d:arc(up,r),fill:'none',stroke:'#ffb000','stroke-width':j===2?22:18,'stroke-linecap':'round',class:'on',opacity:.9}));else if(clean>id)svg.append(sv('path',{d:arc(up,r),fill:'none',stroke:'#58c08a','stroke-width':5,'stroke-linecap':'round','stroke-dasharray':'2 14'}))})})}
+function germs(n){$('germs').replaceChildren(...PART.map((_,i)=>el('img',{src:'../img/germ.png',alt:'',className:i<n?'gone':i===n?'now':''})))}
+function beep(hz=660,n=1){if(!S.sound||!ac)return;for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.22;o.frequency.value=hz*(1+i*.25);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)}}
+async function awake(on){try{if(on&&'wakeLock'in navigator)lock=await navigator.wakeLock.request('screen');else if(lock){await lock.release();lock=null}}catch(e){}}
+function draw(){const p=passed(),left=Math.max(0,all()-p),n=Math.min(6,Math.floor(p/(S.sec*1000)));
+  if(n>=6){finish();return}
+  if(n!==part){const moved=part>=0&&run;part=n;mouth($('svg'),p||run?n:-1,p||run?n:0);germs(p||run?n:-1);if(moved)beep()}
+  $('ring').setAttribute('stroke-dashoffset',2*Math.PI*186*(1-left/all()));const s=Math.ceil(left/1000);
+  $('where').textContent=p||run?PART[n]:`${Math.floor(all()/60000)}분${all()%60000?' '+all()%60000/1000+'초':''} 동안 닦아요`;$('time').textContent=p||run?`${Math.floor(s/60)}분 ${s%60}초 남았어요`:'이 여섯 곳을 차례로 알려 드려요';
+  $('go').textContent=run?'잠깐 멈추기':p?'이어서 하기':'시작하기'}
+function loop(){clearInterval(tick);tick=setInterval(draw,200)}
+function reset(){clearInterval(tick);run=false;base=0;part=-1;awake(false);$('done').hidden=true;$('play').hidden=false;draw()}
+let qi=0;const qs=()=>[...QS,...S.qs];
+function finish(){clearInterval(tick);run=false;base=0;part=-1;awake(false);beep(520,4);$('play').hidden=true;$('done').hidden=false;qi=Math.floor(Math.random()*qs().length);$('q').textContent=qs()[qi];
+  $('smile').innerHTML='<circle cx="100" cy="100" r="92" fill="#ffd36b" stroke="#3b2f28" stroke-width="5"/><circle cx="68" cy="80" r="9" fill="#3b2f28"/><circle cx="132" cy="80" r="9" fill="#3b2f28"/><path d="M48 112Q100 118 152 112Q144 164 100 164Q56 164 48 112Z" fill="#fff" stroke="#3b2f28" stroke-width="5" stroke-linejoin="round"/><path d="M82 115V160M118 115V160" stroke="#b9cfd0" stroke-width="3"/>'}
+$('go').onclick=()=>{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();if(run){base=passed();run=false;clearInterval(tick);awake(false)}else{from=Date.now();run=true;if(!base)beep();part=-1;loop();awake(true)}draw()};
+$('re').onclick=$('home').onclick=reset;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run){awake(true);draw()}});
+$('opt').onclick=()=>{if(run)$('go').click();secs();$('snd').checked=S.sound;$('set').showModal()};
+const secs=()=>$('secs').replaceChildren(...[20,25,30].map(s=>{const b=el('button',{textContent:`${s}초 (모두 ${s*6/60}분)`,onclick:()=>{S.sec=s;st.save();secs()}});b.setAttribute('aria-pressed',S.sec===s);return b}));
+$('ok').onclick=()=>{S.sound=$('snd').checked;st.save();$('set').close();reset()};
+$('nq').onclick=()=>{qi=(qi+1)%qs().length;$('q').textContent=qs()[qi]};$('aq').onclick=()=>{const q=(prompt('가족과 나누고 싶은 질문을 적어 주세요.')||'').trim().slice(0,40);if(q){S.qs.push(q);st.save();qi=qs().length-1;$('q').textContent=q}};
+draw();
+</script></body></html>

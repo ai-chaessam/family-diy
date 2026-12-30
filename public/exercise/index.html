@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>운동 챌린지</title><link rel="stylesheet" href="../app.css">
+<style>
+:root{--main:#2f7d4f;--bg:#f3f8ea;--line:#d5e3c4;--pale:#e2eecf}
+.hill{position:relative;border-radius:22px;overflow:hidden;background:linear-gradient(#cfe9f7,#eef8e6 75%);border:1px solid var(--line)}.hill svg{display:block;width:100%}
+.days{font-size:21px;font-weight:800;margin:12px 0 2px}.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}.cal span{font-size:14px;color:var(--soft)}.cal div{aspect-ratio:1;border-radius:12px;background:#f5f1e8;font-size:14px;display:grid;place-items:center;position:relative}.cal .d{background:var(--main);color:#fff;font-weight:800}.cal .r{background:#2b3a67;color:#ffe08a;font-weight:800}.cal .t{outline:3px solid #c2491d}
+.week{display:grid;grid-template-columns:78px 1fr 48px;gap:8px;align-items:center;margin:6px 0}.week .bar{margin:0}#rest{white-space:pre-line;line-height:1.35}.body{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.body button{min-height:58px}
+</style></head><body><main>
+<h1>운동 챌린지</h1><div class="pick" id="who" style="margin:8px 0"></div>
+<div class="card row"><div class="sp"><strong id="ex"></strong><div id="goalText" style="color:var(--soft)"></div></div><button class="mini" id="edit">목표 바꾸기</button></div>
+<div class="hill"><svg id="hill" viewBox="0 0 440 300" role="img"></svg></div>
+<div class="days" id="days" role="status"></div><p id="say"></p>
+<button class="go" id="did">오늘 운동했어요</button><div class="two"><button id="rest"></button><button id="undo">오늘 기록 지우기</button></div>
+<h2 id="mon"></h2><div class="card"><div class="cal" id="cal"></div><p style="margin:10px 0 0;font-size:15px">초록 도장은 운동한 날, 달 모양은 쉬는 날이에요.</p></div>
+<h2>지난주의 나와 이번 주의 나</h2><div class="card" id="week"></div>
+<a class="home" href="../">다른 앱 보기</a></main>
+<dialog id="ask"><h2>오늘 몸은 어떤가요?</h2><p>운동하기 전에 내 몸에게 먼저 물어봐요.</p><div class="body"><button data-b="good">좋아요</button><button data-b="ok">조금 피곤해요</button><button data-b="bad">아파요</button></div><div class="note" id="advice" hidden></div><button class="go" id="stamp" hidden style="min-height:52px;font-size:18px">도장 찍기</button><button class="go" id="close" style="min-height:48px;font-size:17px;background:#6f5f53">그만두기</button></dialog>
+<dialog id="set"><form id="sf"><h2 id="st"></h2><label for="nm">이름이나 별명</label><input id="nm" maxlength="8"><label for="en">운동 이름</label><input id="en" maxlength="12"><label for="gn">내가 정한 목표</label><div class="row"><input id="gn" inputmode="numeric" class="sp"><select id="gu" style="width:110px"><option value="번">번</option><option value="분">분</option></select></div><p style="margin-top:8px">피곤한 날에도 할 수 있을 만큼 작게 정해요.</p><div class="msg" id="sm"></div><div class="two"><button type="button" id="sx">그만두기</button><button style="background:var(--main);color:#fff">저장하기</button></div></form></dialog>
+<script src="../app.js"></script>
+<script>
+const st=store('exercise-v1',()=>({people:[],now:0})),S=st.d;
+const today=()=>dayKey(),P=()=>S.people[S.now],TOP=14;
+/* 월요일부터 한 주를 세요 */
+const monday=k=>{const[y,m,d]=k.split('-').map(Number),w=(new Date(y,m-1,d).getDay()+6)%7;return dayAdd(k,-w)};
+const inWeek=(log,k,v)=>{const m=monday(k);let n=0;for(let i=0;i<7;i++)if(log[dayAdd(m,i)]===v)n++;return n};
+const left=(p,k)=>2-inWeek(p.log,k,'r');
+/* 이어서 한 날수: 하루에 여러 번 눌러도 하루, 쉬는 날은 더하지도 끊지도 않아요 */
+function streak(log,k){let n=0,d=k;if(!log[d])d=dayAdd(d,-1);while(log[d]){if(log[d]==='d')n++;d=dayAdd(d,-1)}return n}
+const climbs=log=>Object.values(log).filter(v=>v==='d').length;
+const PATH=[[52,262],[104,252],[158,256],[206,240],[252,246],[296,226],[262,204],[214,196],[174,178],[214,160],[256,146],[228,122],[196,104],[222,80],[220,50]];
+function hill(p){const n=climbs(p.log),lap=Math.floor(n/TOP),at=n?((n-1)%TOP)+1:0,rest=p.log[today()]==='r',[x,y]=PATH[at];
+  let h='<path d="M0 300V250Q70 205 120 215Q160 60 220 40Q285 60 325 205Q390 200 440 246V300Z" fill="#8cc06d"/><path d="M178 92Q200 46 220 40Q242 48 262 96Q240 84 222 96Q200 84 178 92Z" fill="#c9e39b"/>';
+  h+=`<polyline points="${PATH.map(q=>q.join()).join(' ')}" fill="none" stroke="#f3d59c" stroke-width="13" stroke-linejoin="round" stroke-linecap="round"/>`;
+  PATH.forEach(([a,b],i)=>{if(i)h+=`<circle cx="${a}" cy="${b}" r="8.5" fill="${i<=at?'#c2491d':'#fff'}" stroke="#3b2f28" stroke-width="2"/>`});
+  h+='<path d="M220 46V12" stroke="#3b2f28" stroke-width="4" stroke-linecap="round"/><path d="M221 13L252 22L221 32Z" fill="#e04b3a" stroke="#3b2f28" stroke-width="2.5" stroke-linejoin="round"/>';
+  h+=rest?`<image href="../img/tent.png" x="${Math.min(330,x-20)}" y="${Math.max(4,y-84)}" width="108" height="92"/>`:`<image href="../img/hiker.png" x="${x-36}" y="${Math.max(2,y-88)}" width="72" height="88"/>`;
+  $('hill').innerHTML=h;$('hill').setAttribute('aria-label',`산길 ${TOP}칸 가운데 ${at}칸 올라왔어요`);return{n,lap,at,rest}}
+function draw(){
+  if(!S.people.length){form(true);return}const p=P(),k=today(),v=p.log[k],i=hill(p),s=streak(p.log,k);
+  $('who').replaceChildren(...S.people.map((q,j)=>{const b=el('button',{className:'mini',textContent:q.name,onclick:()=>{S.now=j;st.save();draw()}});b.setAttribute('aria-pressed',j===S.now);return b}),el('button',{className:'mini',textContent:'사람 더하기',onclick:()=>form(true)}));
+  $('ex').textContent=p.ex;$('goalText').textContent=`내가 정한 목표: ${p.goal}${p.unit}`;$('days').textContent=s?`${s}일 동안 이어서 했어요`:i.n?'다시 시작하기 좋은 날이에요':'첫 도장을 찍어 볼까요?';
+  $('say').textContent=i.rest?'오늘은 천막에서 푹 쉬어요. 쉬는 것도 산을 오르는 과정이에요.':v==='d'?`오늘 ${p.times[k]||1}번 운동했어요. ${i.at===TOP?'산꼭대기에 도착했어요!':`꼭대기까지 ${TOP-i.at}칸 남았어요.`}`:`지금까지 산길을 ${i.n}칸 올라왔어요${i.lap?`. 산을 ${i.lap}번 넘었어요`:''}.`;
+  $('did').textContent=v==='d'?'한 번 더 했어요':'오늘 운동했어요';$('rest').textContent=`오늘은 쉴래요\n카드 ${left(p,k)}장`;$('rest').disabled=!!v||left(p,k)<1;$('undo').disabled=!v;
+  const[y,m]=k.split('-').map(Number),first=(new Date(y,m-1,1).getDay()+6)%7,last=new Date(y,m,0).getDate();$('mon').textContent=`${m}월의 도장판`;
+  $('cal').replaceChildren(...[...'월화수목금토일'].map(t=>el('span',{textContent:t})),...Array.from({length:first},()=>el('i')),...Array.from({length:last},(_,j)=>{const key=dayKey(new Date(y,m-1,j+1)),a=p.log[key];const c=el('div',{className:(a||'')+(key===k?' t':''),textContent:a==='r'?'☾':j+1});c.setAttribute('aria-label',`${j+1}일${a==='d'?' 운동한 날':a==='r'?' 쉬는 날':''}`);return c}));
+  const a=inWeek(p.log,dayAdd(k,-7),'d'),b=inWeek(p.log,k,'d'),w=(t,n,c)=>el('div',{className:'week'},el('span',{textContent:t}),el('div',{className:'bar'},el('i',{style:`width:${n/7*100}%;background:${c}`})),el('strong',{textContent:n+'일'}));
+  $('week').replaceChildren(w('지난주',a,'#a9b98f'),w('이번 주',b,'#2f7d4f'),el('p',{style:'margin:10px 0 0',textContent:b>=a?'지난주의 나와 나란히 걷고 있어요.':'이번 주는 아직 남아 있어요. 지금부터 한 칸이면 충분해요.'}))}
+$('did').onclick=()=>{const p=P(),k=today();if(p.log[k]==='d'){p.times[k]=(p.times[k]||1)+1;st.save();draw();return}$('advice').hidden=$('stamp').hidden=true;$('close').textContent='그만두기';$('ask').showModal()};
+document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const t=b.dataset.b;$('advice').hidden=false;$('stamp').hidden=t==='bad';$('close').textContent=t==='bad'?'오늘은 쉬기':'그만두기';$('advice').textContent={good:'좋아요! 목표만큼 했다면 도장을 찍어요.',ok:'천천히, 목표의 절반만 해도 괜찮아요. 했다면 도장을 찍어요.',bad:'오늘은 운동을 멈추고 쉬어요. 많이 아프면 어른에게 꼭 말해 주세요.'}[t];$('ask').dataset.b=t});
+const mark=v=>{const p=P(),k=today();if(p.log[k])return;p.log[k]=v;if(v==='d')p.times[k]=1;st.save();draw()};
+$('stamp').onclick=()=>{$('ask').close();mark('d')};$('close').onclick=()=>{$('ask').close();if($('close').textContent==='오늘은 쉬기'&&left(P(),today())>0)mark('r')};
+$('rest').onclick=()=>mark('r');$('undo').onclick=()=>{const p=P(),k=today();delete p.log[k];delete p.times[k];st.save();draw()};
+let isNew=true;function form(n){isNew=n;const p=n?null:P();$('st').textContent=n?'함께할 사람을 적어요':'목표 바꾸기';$('nm').value=p?p.name:'';$('en').value=p?p.ex:'줄넘기';$('gn').value=p?p.goal:30;$('gu').value=p?p.unit:'번';$('sm').textContent='';$('sx').hidden=n&&!S.people.length;$('set').showModal()}
+$('edit').onclick=()=>form(false);$('sx').onclick=()=>$('set').close();$('set').addEventListener('cancel',e=>{if(!S.people.length)e.preventDefault()});
+$('sf').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim(),x=$('en').value.trim(),g=+$('gn').value;if(!n||!x||!Number.isInteger(g)||g<1||g>9999){$('sm').textContent=!n?'이름이나 별명을 적어 주세요.':!x?'운동 이름을 적어 주세요.':'목표는 1부터 9999 사이의 숫자로 적어 주세요.';return}
+  if(isNew){S.people.push({name:n,ex:x,goal:g,unit:$('gu').value,log:{},times:{}});S.now=S.people.length-1}else Object.assign(P(),{name:n,ex:x,goal:g,unit:$('gu').value});st.save();$('set').close();draw()};
+draw();
+</script></body></html>
