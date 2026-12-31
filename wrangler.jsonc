@@ -1,0 +1,7 @@
+{
+  "name": "family-calendar-test",
+  "main": "src/index.js",
+  "compatibility_date": "2026-01-01",
+  "assets": { "directory": "./public" },
+  "d1_databases": [{ "binding": "DB", "database_name": "family-calendar-test-db" }]
+}

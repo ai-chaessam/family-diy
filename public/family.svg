@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 178">
+<defs>
+<g id="heart"><path fill="#ff785f" stroke="none" d="M0 11C-31-8-8-19 0-7C10-20 28-6 0 11"/></g>
+<g id="star"><path fill="#ffb63e" stroke="none" d="M0-14Q2-2 11 0Q2 2 0 14Q-2 2-11 0Q-2-2 0-14"/></g>
+<g id="face" fill="#563729" stroke="none">
+<ellipse cx="-23" rx="4" ry="5"/><ellipse cx="23" rx="4" ry="5"/>
+<g fill="#ff9783"><ellipse cx="-36" cy="12" rx="10" ry="6"/><ellipse cx="36" cy="12" rx="10" ry="6"/></g>
+</g>
+</defs>
+<use href="#star" x="46" y="88"/><use href="#star" transform="translate(405 42) scale(.78)"/>
+<use href="#star" transform="translate(105 34) scale(.6)"/>
+<use href="#heart" transform="translate(140 30) rotate(-14) scale(.78)"/>
+<use href="#heart" transform="translate(276 26) rotate(12) scale(.55)"/>
+<g fill="#ffb544"><circle cx="401" cy="98" r="4"/><circle cx="66" cy="51" r="3"/></g>
+<g stroke="#613e2c" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<g fill="#e9aa70" transform="rotate(-6 220 110)">
+<circle cx="168" cy="65" r="24"/><circle cx="267" cy="65" r="24"/>
+<g fill="#be794e" stroke="none"><circle cx="168" cy="65" r="13"/><circle cx="267" cy="65" r="13"/></g>
+<path d="M147 165Q139 148 145 111C148 22 287 20 293 110L299 165Z"/>
+<use href="#face" transform="translate(218 103) scale(1.25)"/>
+<ellipse stroke="none" fill="#ffdfb1" cx="218" cy="118" rx="22" ry="17"/>
+<path fill="#563729" d="M211 111Q218 108 225 111Q218 122 211 111"/>
+<path fill="none" d="M218 115v5q-6 9-12 2m12-2q6 9 12 2"/>
+</g>
+<g fill="#fffefa" transform="rotate(8 326 119)">
+<path d="M267 172Q249 120 291 95C267 3 316 0 317 86L333 86C344-2 388 24 357 96Q394 114 379 174Z"/>
+<path d="M301 78l-5-26m53 26 8-26" stroke="#ffb5ab" stroke-width="10"/>
+<use href="#face" transform="translate(323 122) scale(.88)"/>
+<path d="M316 130q7 10 14 0" fill="none"/>
+</g>
+<g fill="#ffda60" transform="rotate(-7 119 129)">
+<path d="M67 165C46 74 174 72 171 165Z"/>
+<path d="M114 96Q96 74 114 81L120 89Q130 71 134 84L126 96"/>
+<use href="#face" transform="translate(117 128) scale(.8)"/>
+<path fill="#ff9040" d="M105 136Q117 122 129 136Q117 149 105 136Z" stroke-width="2.5"/>
+</g>
+<path fill="white" stroke="none" d="M25 158h390v20H25z"/>
+<path d="M36 158h368"/>
+<g fill="#efb178"><ellipse cx="184" cy="157" rx="18" ry="13"/><ellipse cx="254" cy="157" rx="18" ry="13"/></g>
+<g fill="white"><ellipse cx="304" cy="157" rx="14" ry="11"/><ellipse cx="365" cy="157" rx="14" ry="11"/></g>
+<ellipse fill="#ffda60" cx="86" cy="157" rx="14" ry="10"/>
+</g></svg>
