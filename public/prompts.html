@@ -29,7 +29,7 @@ article{margin-bottom:12px}article h3{font-size:18.5px;font-weight:800;letter-sp
 - Cloudflare Workers와 D1을 사용하고, 화면 파일도 같은 Worker에서 보여 줘.
 - GitHub에 올려 Workers Builds로 배포할 거야. 서버 코드, 화면 파일, package.json, wrangler.jsonc, README를 폴더 구조 그대로 압축해서 줘. node_modules 폴더는 빼 줘.
 - 압축 파일을 줄 수 없다면 파일마다 경로와 전체 코드를 알려 줘.
-- wrangler는 4.45.0 이상을 쓰고, D1 바인딩 이름은 DB로 해 줘. database_id는 적지 말고 첫 배포 때 저절로 만들어지게 해 줘.
+- wrangler는 4.45.0 이상을 쓰고, 앱 이름(name)은 family-calendar, D1 바인딩 이름은 DB로 해 줘. database_id는 적지 말고 첫 배포 때 저절로 만들어지게 해 줘.
 - 일정을 담을 표가 없을 때만 새로 만들고, 다시 배포해도 예전 기록은 그대로 남겨 줘.
 - 가족 암호를 아는 사람만 들어올 수 있게 해 줘. 일정을 보고, 추가하고, 고치고, 지우는 모든 요청마다 서버에서 로그인했는지 확인해 줘.
 - 앱을 처음 열면 “우리 가족 암호를 정해 주세요.”라는 화면이 나오게 해 줘. 암호는 여덟 글자 이상으로 한 번만 정하고, 그다음부터는 로그인 화면이 나오게 해 줘.
