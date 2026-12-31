@@ -2,7 +2,9 @@
   "name": "family-diy",
   "main": "src/index.js",
   "compatibility_date": "2026-11-16",
-  // 날짜별 방문 수만 담는 데이터베이스예요. 처음 배포할 때 저절로 만들어져요.
+  // 날짜별 방문 수와 ‘우리 가족 방’의 약속을 담는 데이터베이스예요. 처음 배포할 때 저절로 만들어져요.
   "d1_databases": [{ "binding": "DB", "database_name": "family-diy-db" }],
+  // 날마다 새벽(한국 시간 3시 17분)에 오래된 방을 정리해요.
+  "triggers": { "crons": ["17 18 * * *"] },
   "assets": { "directory": "./public" }
 }
