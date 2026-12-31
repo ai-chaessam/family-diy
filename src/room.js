@@ -1,5 +1,5 @@
 // 우리 가족 방: 방 이름과 암호로 들어오는 가족 캘린더. 방마다 자료를 따로 두고, 모든 요청에서 들어온 방을 확인해요.
-const DAYS = 30, MAX_TRY = 5, MAX_ROOM = 30, MAX_MAKE = 5, LOCK = 10 * 60e3, DAY = 864e5, MIN_PW = 8, ROUNDS = 10000, MAX_EVENTS = 3000, KEEP = 365;
+const DAYS = 30, MAX_TRY = 5, MAX_ROOM = 30, MAX_MAKE = 40, LOCK = 10 * 60e3, DAY = 864e5, MIN_PW = 8, ROUNDS = 10000, MAX_EVENTS = 3000, KEEP = 365;
 const COLORS = ["#e2452f", "#2f6fed", "#7c4dff", "#12995a", "#c97a00", "#d1366f", "#0c8f9c", "#5c6372"];
 const FACES = ["mom", "dad", "girl", "boy", "gma", "gpa", "baby", "cat"];
 const enc = new TextEncoder();
@@ -103,7 +103,7 @@ export async function rooms(req, env, url) {
     if (!goodPw(body.password)) return fail(400, `암호는 ${MIN_PW}글자 이상으로 정해 주세요.`);
     if (body.adult !== true) return fail(400, "보호자가 확인하고 표시해 주세요.");
     const me = await ip();
-    if (await db.prepare("SELECT 1 FROM rooms WHERE k = ?1").bind(k).first()) return (await over(db, `${me}:look`, 20, LOCK)) ? fail(429, "잠시 뒤에 다시 해 주세요.") : fail(409, "이미 쓰고 있는 이름이에요. 뒤에 우리 집만의 말을 붙여 주세요.");
+    if (await db.prepare("SELECT 1 FROM rooms WHERE k = ?1").bind(k).first()) return (await over(db, `${me}:look`, 40, LOCK)) ? fail(429, "잠시 뒤에 다시 해 주세요.") : fail(409, "이미 쓰고 있는 이름이에요. 뒤에 우리 집만의 말을 붙여 주세요.");
     if (await over(db, `${me}:make`, MAX_MAKE, DAY)) return fail(429, "오늘은 방을 더 만들 수 없어요. 내일 다시 해 주세요.");
     const l = await lockWith(body.password), code = newCode();
     const r = await db.prepare("INSERT OR IGNORE INTO rooms (code, name, k, salt, hash, secret, used) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7) RETURNING id").bind(code, name, k, l.salt, l.hash, l.secret, kst()).first();
