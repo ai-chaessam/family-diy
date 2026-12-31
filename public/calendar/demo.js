@@ -1,5 +1,5 @@
 /* 체험판: 가짜 일정이 이 기기 안에서만 움직여요. 다른 사람에게 보이지 않아요 */
-window.ROOM||(()=>{const k0=new Date(Date.now()+9*36e5).toISOString().slice(0,10),on=n=>dayAdd(k0,n);
+(()=>{const k0=new Date(Date.now()+9*36e5).toISOString().slice(0,10),on=n=>dayAdd(k0,n);
 const ev=(id,date,time,title,member,note='',checks=[],changed=0)=>({id,date,time,title,member,note,changed,checks});
 const S=store('calendar-demo-v2',()=>({day:k0,n:40,members:[['엄마','mom'],['아빠','dad'],['하늘','girl'],['바다','boy']].map(([name,face],i)=>({id:i+1,name,face,color:FACES[face]})),events:[
  ev(1,k0,'16:30','달나라 소풍 준비물 사기',3,'별사탕과 우주복을 챙겨요.',[1,3]),ev(2,k0,'19:00','다 함께 별 보기',0,'구름이 많아 한 시간 늦췄어요.',[2],1),

@@ -18,7 +18,7 @@ const v=el('div',{className:'v'});
 function state(k){const t=dayKey(),kst=new Date(Date.now()+9*36e5).toISOString().slice(0,10);try{
   if(k==='ladder'){const d=peek('ladder-v2'),J=d&&d.day===t?d.jobs.filter(j=>j.c!=='rest'):[];return J.length?`오늘 ${J.filter(j=>j.done).length}/${J.length} 해냈어요`:'공평하게 나눠요'}
   if(k==='allowance'){const d=peek('allowance-v2'),w=d&&d.w[d.cur];if(!w||!w.tx.length)return'쓰기 전에 생각해요';const s=w.tx.reduce((s,x)=>s+(x.type==='in'?x.amt:-x.amt),0);return`목표까지 ${Math.max(0,Math.min(100,Math.floor(s/w.goal.amt*100)))}% 모았어요`}
-  if(k==='calendar'){if(localStorage.getItem('calendar-room'))return'우리 가족 방 열기';const d=peek('calendar-demo-v2'),n=d?d.events.filter(e=>e.date===kst).length:0;return n?`오늘 약속 ${n}개`:'약속을 함께 봐요'}
+  if(k==='calendar'){const d=peek('calendar-demo-v2'),n=d?d.events.filter(e=>e.date===kst).length:0;return n?`오늘 약속 ${n}개`:'약속을 함께 봐요'}
   if(k==='exercise'){const d=peek('exercise-v2'),n=d?Object.values(d.p).filter(p=>p.log[t]==='d').length:0;return n?`오늘 ${n}명 움직였어요`:'쉬었다가 또 가요'}
   if(k==='brushing'){const d=peek('brushing-v1'),n=d&&d.log?Object.values(d.log).filter(l=>l[t]).length:0;return n?`오늘 ${n}명 반짝반짝`:'구석구석 2분'}
   const d=peek('tidy-v1');return d&&d.gems?`보물 ${d.gems}개 모았어요`:'괴물과 친구 해요'}catch(e){return''}}
